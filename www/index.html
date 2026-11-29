@@ -497,7 +497,7 @@ input,select,textarea{border-radius:15px}
     var cv=el("div",{class:"cover",html:cover(ev.category)});
     cv.appendChild(el("span",{class:"date",html:ic(ev.category==="auto"?"flag":"cal")},[el("span",{text:dateText(ev)})]));
     var heart=el("button",{class:"heart","aria-pressed":f.tente?"true":"false","aria-label":f.tente?"Retirer de nos envies":"Ça nous tente",html:'<svg viewBox="0 0 24 24" aria-hidden="true">'+P.heart+'</svg>',onclick:function(){setFav(ev.id,{tente:!f.tente,go:f.tente?false:!!f.go})}});
-    cv.appendChild(heart);
+    if(sb)cv.appendChild(heart);
     cv.appendChild(el("span",{class:"tag",text:ev.autoType||CATS[ev.category]||ev.category||""}));
     if(f.go)cv.appendChild(el("span",{class:"ribbon",html:ic("check")},["On y va"]));
     var meta=el("div",{class:"meta-row"},[deptBadge(ev.dept),ev.city?el("span",{class:"m",html:ic("pin")},[ev.city]):null,ev.time?el("span",{class:"m",html:ic("clock")},[timeText(ev)]):null]);
@@ -710,16 +710,16 @@ input,select,textarea{border-radius:15px}
     var y=window.scrollY;
     uid=0;
     app.innerHTML="";
-    if(!sb){app.appendChild(el("div",{class:"wrap"},[el("div",{class:"notice"},[el("span",{class:"ic",html:ic("alert")}),el("div",{class:"tx",text:"L'appli n'est pas configurée (Supabase)."})])]));return}
-    if(!state.user){viewLogin(app);return}
+    if(sb&&!state.user){viewLogin(app);return}
     var wrap=el("div",{class:"wrap"});
     var up=state.eventsAt?(function(){var d=new Date(state.eventsAt);return "Mis à jour le "+DAYS[d.getDay()]+" "+d.getDate()+" "+MONTHS[d.getMonth()]})():"Côte d'Azur & Var";
     var lg=el("div",{class:"logo"});lg.appendChild(logoImg());
     wrap.appendChild(el("header",{class:"appbar"},[lg,
       el("div",{class:"t"},[el("h1",{},["Nos sorties ",el("span",{class:"dep",text:"06 · 83"})]),el("p",{class:"sub",text:up})]),
-      el("button",{class:"round",html:ic("gear"),"aria-label":"Réglages",onclick:function(){state.sheet=true;render()}})
+      sb?el("button",{class:"round",html:ic("gear"),"aria-label":"Réglages",onclick:function(){state.sheet=true;render()}}):null
     ]));
     var root=el("main",{});
+    if(!sb)root.appendChild(el("div",{class:"notice",role:"status"},[el("span",{class:"ic",html:ic("info")}),el("div",{class:"tx",text:"Mode découverte : les événements sont consultables. La connexion et les envies partagées seront disponibles après configuration du compte."})]));
     if(state.error){var er=state.error;root.appendChild(el("div",{class:"notice",role:"status"},[el("span",{class:"ic",html:ic("alert")}),el("div",{class:"tx"},[
       el("b",{text:er.msg}),
       er.detail?el("details",{},[el("summary",{text:"Détails"}),el("span",{text:er.detail})]):null,
@@ -733,7 +733,7 @@ input,select,textarea{border-radius:15px}
     app.appendChild(wrap);
     var nav=el("nav",{class:"tabs",role:"tablist"});
     var counts={auto:state.events.filter(function(e){return e.category==="auto"&&upcoming(e)}).length,fav:state.events.filter(function(e){return fav(e.id).tente&&upcoming(e)}).length,places:state.places.filter(function(p){return !p.done}).length};
-    TABS.forEach(function(t){
+    (sb?TABS:TABS.filter(function(t){return t[0]==="we"||t[0]==="auto"})).forEach(function(t){
       var b=el("button",{class:"tab",role:"tab","data-tab":t[0],"aria-selected":state.tab===t[0]?"true":"false",html:ic(t[2]),onclick:function(){if(state.tab!==t[0]){state.tab=t[0];state.confirmDel=null;render();window.scrollTo(0,0)}}});
       b.appendChild(el("span",{text:t[1]}));
       if(counts[t[0]])b.appendChild(el("span",{class:"n",text:counts[t[0]]>99?"99+":String(counts[t[0]])}));
@@ -756,6 +756,9 @@ input,select,textarea{border-radius:15px}
       render();
     });
     document.addEventListener("visibilitychange",function(){if(!document.hidden&&state.user)loadEvents()});
+  }else{
+    loadEvents();
+    document.addEventListener("visibilitychange",function(){if(!document.hidden)loadEvents()});
   }
   render();
 })();
