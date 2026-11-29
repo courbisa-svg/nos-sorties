@@ -6,7 +6,7 @@ if (!Array.isArray(raw.events)) throw new Error("events.json: events doit être 
 
 const ids = new Set();
 const categories = new Set(["auto", "noel", "spectacle", "concert", "montagne", "sport", "culture", "brocante", "marche", "fete", "autre"]);
-const datePattern = /^\\d{4}-\\d{2}-\\d{2}$/;
+const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 let errors = 0;
 for (const [i, event] of raw.events.entries()) {
   const prefix = `Événement #${i + 1}`;
