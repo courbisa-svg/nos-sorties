@@ -1,4 +1,4 @@
-// RSS/Atom collector prototype. Protect the endpoint with COLLECTOR_TOKEN.
+// Collecteur RSS/Atom régional. POST protégé par COLLECTOR_TOKEN; GET public en lecture.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const sources = [
  {name:"Google News - Alpes-Maritimes events",url:"https://news.google.com/rss/search?q=agenda+%C3%A9v%C3%A9nements+Alpes-Maritimes&hl=fr&gl=FR&ceid=FR:fr"},
@@ -20,15 +20,19 @@ function cityValue(text:string){const t=" "+normalize(text)+" ";const sorted=pla
 function dateValue(s:string){if(!s)return null;let m=s.match(/\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b/);if(m)return validDate(+m[1],+m[2],+m[3]);m=s.match(/\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b/);if(m)return validDate(+m[3],+m[2],+m[1]);const text=normalize(s);const months=["janvier","fevrier","mars","avril","mai","juin","juillet","aout","septembre","octobre","novembre","decembre"];m=text.match(/\b(\d{1,2})\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\s+(20\d{2})\b/);if(m)return validDate(+m[3],months.indexOf(m[2])+1,+m[1]);m=text.match(/\b(\d{1,2})\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\b/);if(m){const now=new Date(),y=now.getUTCFullYear(),md=months.indexOf(m[2])+1,d=+m[1];let candidate=validDate(y,md,d);if(candidate&&candidate<now.toISOString().slice(0,10))candidate=validDate(y+1,md,d);return candidate;}m=text.match(/\b(\d{1,2})[./-](\d{1,2})\b/);if(m){const now=new Date(),y=now.getUTCFullYear(),md=+m[2],d=+m[1];let candidate=validDate(y,md,d);if(candidate&&candidate<now.toISOString().slice(0,10))candidate=validDate(y+1,md,d);return candidate;}return null;}
 function validDate(y:number,m:number,d:number){const dt=new Date(Date.UTC(y,m-1,d));if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d)return null;return dt.toISOString().slice(0,10);}
 Deno.serve(async(req)=>{
- const supabase=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+ const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"content-type,x-collector-token","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Content-Type":"application/json"};
+ if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
+ const supabaseUrl=Deno.env.get("SUPABASE_URL"),serviceKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+ if(!supabaseUrl||!serviceKey)return new Response(JSON.stringify({error:"Configuration Supabase serveur manquante"}),{status:500,headers:cors});
+ const supabase=createClient(supabaseUrl,serviceKey);
  if(req.method==="GET"){
   const {data,error}=await supabase.from("events_auto").select("id,title,start_date,end_date,city,dept,category,description,url,source_name").not("start_date","is",null).or("end_date.gte."+new Date().toISOString().slice(0,10)+",end_date.is.null").order("start_date",{ascending:true}).limit(500);
-  if(error)return new Response(JSON.stringify({error:error.message}),{status:500,headers:{"Content-Type":"application/json"}});
+  if(error)return new Response(JSON.stringify({error:error.message}),{status:500,headers:cors});
   const events=(data||[]).map(e=>({id:e.id,title:e.title,start:e.start_date,end:e.end_date||e.start_date,city:e.city||"",dept:e.dept||"",category:e.category||"autre",description:e.description||"",url:e.url,source:e.source_name||""}));
-  return new Response(JSON.stringify({events,updatedAt:new Date().toISOString()}),{headers:{"Content-Type":"application/json","Access-Control-Allow-Origin":"*","Cache-Control":"no-store"}});
+  return new Response(JSON.stringify({events,updatedAt:new Date().toISOString()}),{headers:{...cors,"Cache-Control":"no-store"}});
  }
- if(req.method!=="POST")return new Response("GET or POST only",{status:405});
- const token=Deno.env.get("COLLECTOR_TOKEN");if(!token||req.headers.get("x-collector-token")!==token)return new Response("Unauthorized",{status:401});
+ if(req.method!=="POST")return new Response(JSON.stringify({error:"Méthode non autorisée"}),{status:405,headers:cors});
+ const token=Deno.env.get("COLLECTOR_TOKEN");if(!token||req.headers.get("x-collector-token")!==token)return new Response(JSON.stringify({error:"Unauthorized"}),{status:401,headers:cors});
  let processed=0,ignored=0;const errors:string[]=[];const seenThisRun=new Set<string>();
  for(const src of sources){try{
   const res=await fetch(src.url,{headers:{"User-Agent":"NosSorties/1.0 event feed reader"},signal:AbortSignal.timeout(12000)});if(!res.ok)throw new Error("HTTP "+res.status);
@@ -41,5 +45,5 @@ Deno.serve(async(req)=>{
    const {error}=await supabase.from("events_auto").upsert(row,{onConflict:"url"});if(error)throw error;processed++;
   }
  }catch(e){errors.push(src.name+": "+String(e));}}
- return new Response(JSON.stringify({ok:errors.length===0,processed,ignored,errors,updatedAt:new Date().toISOString()},null,2),{status:errors.length?502:200,headers:{"Content-Type":"application/json","Access-Control-Allow-Origin":"*"}});
+ return new Response(JSON.stringify({ok:errors.length===0,processed,ignored,errors,updatedAt:new Date().toISOString()},null,2),{status:errors.length?502:200,headers:cors});
 });
