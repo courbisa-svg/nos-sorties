@@ -4,8 +4,10 @@ Cette procédure se réalise depuis le tableau de bord Supabase et GitHub, sans 
 
 ## A. Supabase : base de données
 1. Ouvrir https://supabase.com/dashboard et sélectionner le projet.
-2. Ouvrir **SQL Editor**, créer une requête et copier le contenu de `supabase/migrations/20261126_automated_events.sql`.
-3. Exécuter puis vérifier dans **Table Editor** que la table `events_auto` existe.
+2. Dans **SQL Editor**, créer une requête, copier le contenu de `supabase/schema.sql`, puis exécuter. Ce schéma crée les tables `members`, `favs` et `places`, leurs règles d'accès et le temps réel utilisé par les envies/lieux partagés.
+3. Créer une seconde requête avec le contenu de `supabase/migrations/20261126_automated_events.sql`, puis exécuter. Cette migration crée `events_auto` pour le collecteur.
+4. Dans **Table Editor**, vérifier la présence des quatre tables `members`, `favs`, `places` et `events_auto`.
+5. Dans **Authentication → Providers → Email**, vérifier que la connexion par e-mail est activée. Créer le compte commun depuis l'application lors du premier lancement, puis confirmer l'adresse e-mail si Supabase l'exige.
 
 ## B. Supabase : fonction Edge
 1. Ouvrir **Edge Functions** dans le Dashboard Supabase et créer `event-collector`.
