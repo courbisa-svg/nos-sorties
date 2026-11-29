@@ -36,7 +36,7 @@ Deno.serve(async(req)=>{
  let processed=0,ignored=0;const errors:string[]=[];const seenThisRun=new Set<string>();
  for(const src of sources){try{
   const res=await fetch(src.url,{headers:{"User-Agent":"NosSorties/1.0 event feed reader"},signal:AbortSignal.timeout(12000)});if(!res.ok)throw new Error("HTTP "+res.status);
-  for(const item of parseItems(await res.text())){const combined=item.title+" "+item.description;const dept=area(combined);const city=cityValue(combined);if(!dept||!city||!item.title||!item.url){ignored++;continue;}
+  for(const item of parseItems(await res.text())){const titleCity=cityValue(item.title);const locationText=titleCity?item.title:item.description;const combined=item.title+" "+item.description;const dept=area(locationText);const city=titleCity||cityValue(item.description);if(!dept||!city||!item.title||!item.url){ignored++;continue;}
    const d=dateValue(item.title+" "+item.description);if(!d||d<new Date().toISOString().slice(0,10)){ignored++;continue;}
    let eventUrl=item.url;try{const parsed=new URL(eventUrl);if(parsed.protocol!=="http:"&&parsed.protocol!=="https:"){ignored++;continue;}eventUrl=parsed.href;}catch{ignored++;continue;}
    if(seenThisRun.has(eventUrl)){ignored++;continue;}seenThisRun.add(eventUrl);
