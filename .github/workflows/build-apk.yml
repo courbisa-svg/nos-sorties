@@ -2,8 +2,8 @@ name: Construire l'APK
 
 on:
   push:
-    branches: [main]
-    paths: ["www/**", "android/**", "capacitor.config.json", "package.json", "package-lock.json", ".github/workflows/build-apk.yml"]
+    branches: [main, feature/automated-event-collector]
+    paths: ["www/**", "android/**", "data/**", "supabase/**", "docs/**", "scripts/**", "capacitor.config.json", "package.json", "package-lock.json", ".github/workflows/build-apk.yml"]
   workflow_dispatch:
 
 permissions:
@@ -14,17 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Déballer le zip s'il a été déposé tel quel
-        run: |
-          if [ -f nos-sorties.zip ]; then
-            unzip -o -q nos-sorties.zip -x '.github/*'
-            git rm -q --cached nos-sorties.zip && rm nos-sorties.zip
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
-            git commit -m "Fichiers du projet déballés depuis le zip"
-            git push
-          fi
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -33,42 +24,52 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm ci
-      - name: Réglages de l'appli
+      - name: Vérifier les données d'événements
+        run: npm test
+      - name: Configuration (Supabase facultatif pour APK de test)
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          EVENTS_URL_SECRET: ${{ secrets.EVENTS_URL }}
         run: |
-          EVENTS_URL="https://raw.githubusercontent.com/${{ github.repository }}/main/data/events.json"
+          EVENTS_URL="${EVENTS_URL_SECRET:-https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/data/events.json}"
           sed -i "s|__SUPABASE_URL__|${SUPABASE_URL}|; s|__SUPABASE_ANON_KEY__|${SUPABASE_ANON_KEY}|; s|__EVENTS_URL__|${EVENTS_URL}|" www/config.js
-          if grep -qE "__(SUPABASE|EVENTS)" www/config.js; then echo "Il manque le secret SUPABASE_URL ou SUPABASE_ANON_KEY"; exit 1; fi
+          if grep -qE "__(SUPABASE|EVENTS)" www/config.js; then echo "Configuration placeholder non résolu"; exit 1; fi
       - run: npx cap sync android
-      - name: Clé de signature (toujours la même)
+      - name: Préparer la signature persistante (version officielle) ou temporaire (test)
         env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD_SECRET: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          if [ ${#KEYSTORE_PASSWORD} -lt 8 ]; then echo "Ajoutez le secret KEYSTORE_PASSWORD (8 caractères minimum)"; exit 1; fi
-          if [ ! -f android/app/release.keystore.enc ]; then
-            keytool -genkeypair -keystore android/app/release.keystore -alias nossorties -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" -dname "CN=Nos sorties, C=FR"
-            openssl enc -aes-256-cbc -pbkdf2 -salt -in android/app/release.keystore -out android/app/release.keystore.enc -pass env:KEYSTORE_PASSWORD
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add android/app/release.keystore.enc
-            git commit -m "Clé de signature chiffrée"
-            git push
+          if [ "${GITHUB_REF}" = "refs/heads/main" ]; then
+            if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD_SECRET" ]; then
+              echo "Secrets de signature persistante manquants pour la version officielle."
+              exit 1
+            fi
+            echo "$KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
+            echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD_SECRET" >> "$GITHUB_ENV"
           else
-            openssl enc -d -aes-256-cbc -pbkdf2 -in android/app/release.keystore.enc -out android/app/release.keystore -pass env:KEYSTORE_PASSWORD
+            KEYSTORE_PASSWORD="$(openssl rand -base64 24)"
+            echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            keytool -genkeypair -keystore android/app/release.keystore -alias nossorties -keyalg RSA -keysize 2048 -validity 10000 -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" -dname "CN=Nos sorties, C=FR"
           fi
       - name: Compilation
         working-directory: android
         env:
           VERSION_CODE: ${{ github.run_number }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
           cp app/build/outputs/apk/release/app-release.apk ../NosSorties.apk
-      - name: Publier
+      - name: Archiver l'APK de test
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: NosSorties-dev-${{ github.run_number }}
+          path: NosSorties.apk
+          retention-days: 30
+      - name: Publier la version officielle
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
