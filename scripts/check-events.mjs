@@ -1,0 +1,28 @@
+import fs from "node:fs";
+
+const eventsFile = "data/events.json";
+const raw = JSON.parse(fs.readFileSync(eventsFile, "utf8"));
+if (!Array.isArray(raw.events)) throw new Error("events.json: events doit être un tableau");
+
+const ids = new Set();
+const categories = new Set(["auto", "noel", "spectacle", "concert", "montagne", "sport", "culture", "brocante", "marche", "fete", "autre"]);
+const datePattern = /^\\d{4}-\\d{2}-\\d{2}$/;
+let errors = 0;
+for (const [i, event] of raw.events.entries()) {
+  const prefix = `Événement #${i + 1}`;
+  for (const key of ["id", "title", "start", "end", "city", "category", "url"]) {
+    if (typeof event[key] !== "string" || !event[key].trim()) {
+      console.error(`${prefix}: champ "${key}" manquant ou invalide`);
+      errors++;
+    }
+  }
+  if (event.id && ids.has(event.id)) { console.error(`${prefix}: ID dupliqué (${event.id})`); errors++; }
+  if (event.id) ids.add(event.id);
+  if (event.start && !datePattern.test(event.start)) { console.error(`${prefix}: date start invalide`); errors++; }
+  if (event.end && !datePattern.test(event.end)) { console.error(`${prefix}: date end invalide`); errors++; }
+  if (event.start && event.end && event.end < event.start) { console.error(`${prefix}: fin antérieure au début`); errors++; }
+  if (event.url) { try { const u=new URL(event.url); if (!["http:","https:"].includes(u.protocol)) throw new Error(); } catch { console.error(`${prefix}: URL invalide`); errors++; } }
+  if (event.category && !categories.has(event.category)) { console.error(`${prefix}: catégorie inconnue (${event.category})`); errors++; }
+}
+if (errors) { console.error(`Validation échouée: ${errors} erreur(s).`); process.exit(1); }
+console.log(`Validation OK: ${raw.events.length} événements, IDs uniques, dates et URLs valides.`);
