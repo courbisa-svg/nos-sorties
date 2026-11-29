@@ -1,6 +1,25 @@
 import fs from "node:fs";
 
 const eventsFile = "data/events.json";
+const appFile = "www/index.html";
+
+try {
+  const html = fs.readFileSync(appFile, "utf8");
+  const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
+    .filter((match) => !/\\bsrc\\s*=/.test(match[1]));
+  if (!scripts.length) throw new Error("Aucun script intégré trouvé");
+  for (const [index, match] of scripts.entries()) {
+    try {
+      new Function(match[2]);
+    } catch (error) {
+      throw new Error(`Script intégré #${index + 1}: ${error.message}`);
+    }
+  }
+  console.log(`Syntaxe JavaScript OK: ${scripts.length} script(s) intégré(s).`);
+} catch (error) {
+  console.error(`Vérification JavaScript impossible: ${error.message}`);
+  process.exit(1);
+}
 
 function validDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
