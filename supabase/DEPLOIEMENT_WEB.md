@@ -21,7 +21,7 @@ Cette procédure se réalise depuis le tableau de bord Supabase et GitHub, sans 
 - Les sources sont des flux de découverte : certaines annonces peuvent être mal classées, les dates sont parfois imprécises et les filtres peuvent écarter des événements. Vérifier les détails sur la source avant de se déplacer.
 
 ## D. Brancher l'application sur le collecteur
-L'application peut continuer à utiliser le fichier d'événements statique en attendant le backend. Pour la version connectée, définir le secret GitHub Actions `EVENTS_URL` sur l'URL GET de la fonction (sans token), puis reconstruire l'APK. Le GET ne nécessite pas le token et ne renvoie que les événements stockés en base.
+L'application peut continuer à utiliser le fichier `data/events.json` embarqué/publié en attendant le backend. Si Supabase n'est pas configuré dans l'APK, un **mode découverte** permet de consulter les événements et les rallyes (onglets Week-ends et Auto) ; la connexion, les envies partagées et les lieux sont alors indisponibles. Pour activer toutes les fonctions partagées, définir les secrets GitHub Actions `SUPABASE_URL` et `SUPABASE_ANON_KEY`. Pour remplacer la source statique par le collecteur, définir aussi `EVENTS_URL` sur l'URL GET de la fonction (sans token), puis reconstruire l'APK. Le GET ne nécessite pas le token et ne renvoie que les événements stockés en base.
 
 Dans le dépôt GitHub : **Settings → Secrets and variables → Actions → New repository secret**. Ne pas mettre le token de collecte dans `EVENTS_URL`.
 
