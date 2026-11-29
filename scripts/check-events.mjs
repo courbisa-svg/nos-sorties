@@ -18,8 +18,8 @@ for (const [i, event] of raw.events.entries()) {
   }
   if (event.id && ids.has(event.id)) { console.error(`${prefix}: ID dupliqué (${event.id})`); errors++; }
   if (event.id) ids.add(event.id);
-  if (event.start && !datePattern.test(event.start)) { console.error(`${prefix}: date start invalide`); errors++; }
-  if (event.end && !datePattern.test(event.end)) { console.error(`${prefix}: date end invalide`); errors++; }
+  if (event.start && !validDate(event.start)) { console.error(`${prefix}: date start invalide (date réelle attendue au format AAAA-MM-JJ)`); errors++; }
+  if (event.end && !validDate(event.end)) { console.error(`${prefix}: date end invalide (date réelle attendue au format AAAA-MM-JJ)`); errors++; }
   if (event.start && event.end && event.end < event.start) { console.error(`${prefix}: fin antérieure au début`); errors++; }
   if (event.url) { try { const u=new URL(event.url); if (!["http:","https:"].includes(u.protocol)) throw new Error(); } catch { console.error(`${prefix}: URL invalide`); errors++; } }
   if (event.category && !categories.has(event.category)) { console.error(`${prefix}: catégorie inconnue (${event.category})`); errors++; }
