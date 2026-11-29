@@ -1,31 +1,37 @@
 # Mise en service depuis les interfaces web
 
-Cette procédure évite autant que possible l'installation de logiciels sur le PC.
+Cette procédure se réalise depuis le tableau de bord Supabase et GitHub, sans installation locale pour les étapes Supabase.
 
 ## A. Supabase : base de données
 1. Ouvrir https://supabase.com/dashboard et sélectionner le projet.
-2. Ouvrir SQL Editor, créer une requête et copier le contenu de `supabase/migrations/20261126_automated_events.sql`.
-3. Exécuter puis vérifier dans Table Editor que la table `events_auto` existe.
+2. Ouvrir **SQL Editor**, créer une requête et copier le contenu de `supabase/migrations/20261126_automated_events.sql`.
+3. Exécuter puis vérifier dans **Table Editor** que la table `events_auto` existe.
 
 ## B. Supabase : fonction Edge
-1. Ouvrir Edge Functions dans le Dashboard Supabase et créer `event-collector`.
+1. Ouvrir **Edge Functions** dans le Dashboard Supabase et créer `event-collector`.
 2. Dans l'éditeur de fonction, remplacer le contenu par le fichier `supabase/functions/event-collector/index.ts` du dépôt.
 3. Déployer la fonction depuis le Dashboard.
-4. Dans Edge Functions → Secrets (ou Project Settings → Edge Functions selon l'interface), ajouter `COLLECTOR_TOKEN`, un token aléatoire long. Ne jamais le mettre dans l'APK ni dans Git.
+4. Dans **Edge Functions → Secrets** (ou Project Settings → Edge Functions selon l'interface), ajouter `COLLECTOR_TOKEN`, un token aléatoire long. Ne jamais le mettre dans l'APK ni dans Git.
 5. Les secrets `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` sont normalement disponibles automatiquement dans l'environnement Edge Functions. Vérifier les secrets système avant d'en créer d'autres.
 
-## C. Tester
-- GET : ouvrir `https://<project-ref>.supabase.co/functions/v1/event-collector` dans le navigateur. La réponse attendue est JSON avec `events` et `updatedAt`.
-- POST : déclencher une collecte en envoyant l'en-tête `x-collector-token`. Le token ne doit pas être partagé publiquement. Vérifier les champs `processed`, `ignored` et `errors` dans la réponse.
-- Une réponse GET vide n'est pas forcément un problème : les filtres actuels sont conservateurs et les flux de découverte ne sont pas exhaustifs.
+## C. Tester la fonction
+- GET : ouvrir `https://<project-ref>.supabase.co/functions/v1/event-collector` dans le navigateur. La réponse attendue est JSON avec `events` et `updatedAt`. Ce GET est public et ne déclenche pas la collecte.
+- POST : lancer une requête POST vers la même URL avec l'en-tête `x-collector-token: <COLLECTOR_TOKEN>`. Le token doit rester secret. Vérifier les champs `processed`, `ignored` et `errors` dans la réponse.
+- Le GET peut être vide tant qu'une première collecte n'a pas été lancée.
+- Les sources sont des flux de découverte : certaines annonces peuvent être mal classées, les dates sont parfois imprécises et les filtres peuvent écarter des événements. Vérifier les détails sur la source avant de se déplacer.
 
-## D. Planification
-La collecte doit être programmée (par exemple toutes les 6 heures) et le token stocké côté serveur, pas sur le téléphone. La configuration du scheduler est à réaliser après le test manuel; ne pas lancer de requête de collecte sans le token.
+## D. Brancher l'application sur le collecteur
+L'application peut continuer à utiliser le fichier d'événements statique en attendant le backend. Pour la version connectée, définir le secret GitHub Actions `EVENTS_URL` sur l'URL GET de la fonction (sans token), puis reconstruire l'APK. Le GET ne nécessite pas le token et ne renvoie que les événements stockés en base.
 
-## E. GitHub : version officielle
-Les APK de test sont générées sur la branche de développement. Une version officielle publiée sur `main` nécessite la clé de signature permanente et les deux secrets GitHub `KEYSTORE_BASE64` et `KEYSTORE_PASSWORD`. Suivre `docs/PUBLICATION_OFFICIELLE.md`. Ne pas fusionner la PR tant que le déploiement et les tests ne sont pas satisfaisants.
+Dans le dépôt GitHub : **Settings → Secrets and variables → Actions → New repository secret**. Ne pas mettre le token de collecte dans `EVENTS_URL`.
 
-## Limites / sécurité
-- Le collecteur est un prototype RSS : des événements peuvent être incomplets, erronés ou manquants; vérifier les informations auprès des organisateurs.
+## E. Planifier la collecte
+La collecte n'est pas automatique tant qu'une planification n'est pas créée. Après avoir validé le POST manuellement, configurer dans Supabase une planification (Scheduler/Cron) toutes les 6 heures, en appelant la fonction en POST et en transmettant `x-collector-token`. Le token doit être conservé dans les secrets côté serveur, pas sur le téléphone ni dans Git. Ne pas planifier avant d'avoir vérifié le POST.
+
+## F. Version officielle GitHub
+Les APK de test sont générées sur la branche de développement. Une APK officielle publiée sur `main` nécessite une clé de signature permanente et les secrets GitHub `KEYSTORE_BASE64` et `KEYSTORE_PASSWORD`. Suivre `docs/PUBLICATION_OFFICIELLE.md`. Ne pas fusionner la PR tant que déploiement, collecte et test sur téléphone ne sont pas satisfaisants.
+
+## Limites et sécurité
+- Le collecteur RSS est un prototype de découverte : événements incomplets, erronés ou manquants possibles.
 - La clé service-role Supabase est strictement serveur et ne doit jamais être intégrée à l'application.
-- Le GET est public, le POST est protégé par le token.
+- Le GET est public, le POST est protégé par `COLLECTOR_TOKEN`.
