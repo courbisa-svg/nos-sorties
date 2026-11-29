@@ -5,8 +5,8 @@ const appFile = "www/index.html";
 
 try {
   const html = fs.readFileSync(appFile, "utf8");
-  const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-    .filter((match) => !/\\bsrc\\s*=/.test(match[1]));
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter((match) => !/\bsrc\s*=/.test(match[1]));
   if (!scripts.length) throw new Error("Aucun script intégré trouvé");
   for (const [index, match] of scripts.entries()) {
     try {
