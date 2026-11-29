@@ -24,6 +24,8 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm ci
+      - name: Vérifier les données d'événements
+        run: npm test
       - name: Configuration (Supabase facultatif pour APK de test)
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
