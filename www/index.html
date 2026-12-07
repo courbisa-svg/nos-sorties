@@ -382,6 +382,21 @@ h3.group:after{content:"";height:1px;flex:1;background:var(--line)}
 .leaflet-popup-content{line-height:1.55}
 .leaflet-popup-content a{color:var(--primary);font-weight:700}
 
+
+/* Fiche événement détaillée : affichage local, sans service tiers. */
+.detail-overlay{position:fixed;inset:0;z-index:1000;background:rgba(5,16,22,.68);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.detail-panel{position:relative;width:min(100%,620px);max-height:88dvh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:28px;padding:26px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 20px 70px rgba(0,0,0,.3)}
+.detail-close{position:absolute;right:15px;top:12px;width:40px;height:40px;border:0;border-radius:50%;background:var(--surface-2);color:var(--ink);font-size:27px}
+.detail-kicker{color:var(--primary);font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding-right:42px}
+.detail-title{font-size:1.55rem;line-height:1.15;margin:9px 42px 14px 0}
+.detail-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.detail-meta span{padding:7px 10px;border-radius:999px;background:var(--surface-2);font-size:.78rem}
+.detail-description{font-size:.94rem;line-height:1.6;white-space:pre-line}
+.detail-line{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--line);font-size:.9rem}
+.detail-muted{color:var(--muted);font-size:.82rem}
+.detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+@media(min-width:600px){.detail-overlay{align-items:center}.detail-panel{max-height:82vh}}
+
 </style>
 </head>
 <body>
@@ -649,6 +664,26 @@ h3.group:after{content:"";height:1px;flex:1;background:var(--line)}
     p.addEventListener("click",function(){state.open[key]=!state.open[key];p.classList.toggle("open")});
     return p;
   }
+  function showEventDetails(ev){
+    var overlay=el("div",{class:"detail-overlay",role:"presentation",onclick:function(e){if(e.target===overlay)overlay.remove()}});
+    var close=el("button",{class:"detail-close","aria-label":"Fermer",text:"×",onclick:function(){overlay.remove()}});
+    var body=[el("div",{class:"detail-kicker",text:ev.autoType||CATS[ev.category]||"Sortie"}),
+      el("h2",{class:"detail-title",text:ev.title}),
+      el("div",{class:"detail-meta"},[el("span",{text:dateText(ev)}),ev.time?el("span",{text:timeText(ev)}):null,ev.city?el("span",{text:ev.city}):null,ev.dept?el("span",{text:ev.dept==="MC"?"Monaco":"Département "+ev.dept}):null])];
+    if(ev.desc)body.push(el("p",{class:"detail-description",text:ev.desc}));
+    if(ev.address)body.push(el("div",{class:"detail-line"},[el("strong",{text:"Adresse"}),el("span",{text:ev.address})]));
+    if(ev.price)body.push(el("div",{class:"detail-line"},[el("strong",{text:"Tarif annoncé"}),el("span",{text:ev.price})]));
+    else body.push(el("p",{class:"detail-muted",text:"Tarif non communiqué dans les informations disponibles."}));
+    var actions=[];
+    if(ev.url)actions.push(el("a",{class:"btn primary",href:ev.url,target:"_blank",rel:"noopener"},["Site officiel"]));
+    if(ev.address||ev.city)actions.push(el("a",{class:"btn soft",href:"https://www.openstreetmap.org/search?query="+encodeURIComponent(ev.address||ev.city),target:"_blank",rel:"noopener"},["Voir sur la carte"]));
+    actions.push(el("button",{class:"btn soft",onclick:function(){shareEvent(ev)}},["Partager"]));
+    body.push(el("div",{class:"detail-actions"},actions));
+    overlay.appendChild(el("section",{class:"detail-panel",role:"dialog","aria-modal":"true","aria-label":"Détails de l’événement"},[close].concat(body)));
+    document.body.appendChild(overlay);
+    close.focus();
+    overlay.addEventListener("keydown",function(e){if(e.key==="Escape")overlay.remove()});
+  }
   function card(ev,ctxDay){
     var f=fav(ev.id);
     var cls="card"+(ev.category==="auto"?" auto":"")+(f.go?" go":"");
@@ -666,6 +701,7 @@ h3.group:after{content:"";height:1px;flex:1;background:var(--line)}
       el("button",{class:"btn go","aria-pressed":f.go?"true":"false",html:f.go?ic("check"):"",onclick:function(){setFav(ev.id,{go:!f.go})}},[f.go?"On y va":"On y va ?"])
     ]);
     if(f.go){var day=ctxDay||null;acts.appendChild(el("button",{class:"btn primary",html:ic("cal"),onclick:function(){addToAgenda(ev,day)}},[isLong(ev)&&!ev.time&&day?"Agenda ("+fmtDay(day)+")":"Agenda"]))}
+    acts.appendChild(el("button",{class:"btn soft",html:ic("info"),onclick:function(){showEventDetails(ev)}},["Détails"]));
     if(ev.url)acts.appendChild(el("a",{class:"btn soft",href:ev.url,target:"_blank",rel:"noopener",html:ic("ext")},["Site"]));
     if(ev.city||ev.address)acts.appendChild(el("a",{class:"btn soft",href:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(ev.address||ev.city),target:"_blank",rel:"noopener",html:ic("map")},["Carte"]));
     acts.appendChild(el("button",{class:"btn soft",html:ic("link"),onclick:function(){shareEvent(ev)}},["Partager"]));
