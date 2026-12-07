@@ -669,16 +669,18 @@ input,select,textarea{min-height:49px}
     root.appendChild(el("section",{class:"hero"},[el("div",{class:"art",html:cover("auto")}),el("div",{class:"in"},[
       el("span",{class:"k",text:"Sport auto"}),el("span",{class:"big",text:"Rallyes & courses"}),
       el("span",{class:"s"},[el("span",{class:"pill",text:evs.length+" à venir"})])])]));
-    if(!evs.length){root.appendChild(empty("flag","Aucun événement auto","Rien n'est recensé pour le moment. Revenez après la mise à jour du mardi."));return}
+    root.appendChild(searchBox());
+    if(!evs.length){root.appendChild(empty("flag",state.search?"Aucun résultat":"Aucun événement auto",state.search?"Essayez un autre mot ou une autre ville.":"Rien n'est recensé pour le moment. Revenez après la mise à jour du mardi."));return}
     var by={};
     evs.forEach(function(e){var d=parseD(e.start<todayIso()?todayIso():e.start);var k=d.getFullYear()+"-"+pad(d.getMonth()+1);(by[k]=by[k]||[]).push(e)});
     Object.keys(by).sort().forEach(function(k){var p=k.split("-");root.appendChild(el("h3",{class:"group",text:MONTHS_FULL[+p[1]-1]+" "+p[0]}));root.appendChild(listOf(by[k],function(ev){return card(ev,null)}))});
   }
   function viewFav(root){
-    var evs=state.events.filter(function(e){return fav(e.id).tente&&upcoming(e)}).sort(sortEv);
+    root.appendChild(searchBox());
+    var evs=state.events.filter(function(e){return fav(e.id).tente&&upcoming(e)&&matchesSearch(e)}).sort(sortEv);
     var go=evs.filter(function(e){return fav(e.id).go}),maybe=evs.filter(function(e){return !fav(e.id).go});
     root.appendChild(sectionH("Nos envies",go.length+" prévue"+(go.length>1?"s":"")+" · "+maybe.length+" à voir"));
-    if(!evs.length){root.appendChild(empty("heart","Pas encore d'envies","Touchez le cœur sur un événement pour le garder ici. Vous voyez tous les deux la même liste."));return}
+    if(!evs.length){root.appendChild(empty("heart",state.search?"Aucun résultat":"Pas encore d'envies",state.search?"Aucune envie ne correspond à cette recherche.":"Touchez le cœur sur un événement pour le garder ici. Vous voyez tous les deux la même liste."));return}
     if(go.length){root.appendChild(el("h3",{class:"group",text:"On y va"}));root.appendChild(listOf(go,function(ev){return card(ev,null)}))}
     if(maybe.length){root.appendChild(el("h3",{class:"group",text:"Ça nous tente"}));root.appendChild(listOf(maybe,function(ev){return card(ev,null)}))}
   }
