@@ -26,7 +26,7 @@ function parseOfficialItems(html:string){
  while((m=re.exec(html))!==null){const plain=decode(m[2]);if(!/20\d{2}/.test(plain))continue;
   const url=new URL(m[1],"https://www.circuitpaulricard.com").href;
   const slug=m[1].split("/").pop()||"";
-  const cleanTitle=slug.replace(/-\\d{1,2}(?:-\\d{1,2})?-(?:janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)-20\\d{2}$/i,"").replace(/-/g," ").replace(/\\b\\w/g,x=>x.toUpperCase());
+  const cleanTitle=slug.replace(/-\d{1,2}(?:-\d{1,2})?-(?:janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)-20\d{2}$/i,"").replace(/-/g," ").replace(/\b\w/g,x=>x.toUpperCase());
   out.push({title:cleanTitle||plain.slice(0,180),description:plain.slice(0,1200),date:"",url});
  }
  return out;
@@ -59,7 +59,7 @@ Deno.serve(async(req)=>{
    if(seenThisRun.has(eventUrl)){ignored++;continue;}seenThisRun.add(eventUrl);
    const cleanDescription=decode(item.description).slice(0,1200);
    const normalized=normalize(combined);
-   const motorType=/course de cote|montee de demonstration|montee historique|slalom automobile/.test(normalized)?"Course de côte":/quad/.test(normalized)?"Quad":/moto|motocross|enduro|trial|bol d or|superbike|supersport|motard/.test(normalized)?"Moto":/rally|wrc|rallye|course automobile|motorsport|gt world|\\bgt\\b|\\blmp\\b|endurance|formule|kart|track days|test days|race testing|camions|truck|circuit|voiture|auto/.test(normalized)?"Auto":"";
+   const motorType=/course de cote|montee de demonstration|montee historique|slalom automobile/.test(normalized)?"Course de côte":/quad/.test(normalized)?"Quad":/moto|motocross|enduro|trial|bol d or|superbike|supersport|motard/.test(normalized)?"Moto":/rally|wrc|rallye|course automobile|motorsport|gt world|\bgt\b|\blmp\b|endurance|formule|kart|track days|test days|race testing|camions|truck|circuit|voiture|auto/.test(normalized)?"Auto":"";
    const description=(motorType?"["+motorType+"] ":"")+cleanDescription;
    const row={id:eventUrl,title:decode(item.title),start_date:d,end_date:dateRangeEnd(combined,d),city,dept,category:motorType?"auto":/concert|musique|spectacle musical/i.test(combined)?"concert":/festival/i.test(combined)?"fete":/trail|course a pied|sport|marathon|cycl|randonnee/i.test(combined)?"sport":/brocante|vide.grenier/i.test(combined)?"brocante":/foire|salon|marche/i.test(combined)?"marche":/theatre|exposition|musee|culture/i.test(combined)?"culture":"autre",description,url:eventUrl,source_name:src.name,source_url:src.url,last_seen_at:new Date().toISOString()};
    const {error}=await supabase.from("events_auto").upsert(row,{onConflict:"url"});if(error)throw error;processed++;
