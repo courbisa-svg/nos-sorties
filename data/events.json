@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T14:45:20.242Z",
+  "updatedAt": "2026-12-07T14:45:52.179Z",
   "events": [
     {
       "id": "2026-11-21-festival-danse-cannes",
@@ -240,21 +240,8 @@
       "url": "https://www.ot-lelavandou.fr/agenda-fetes-animations-lelavandou/marche-de-noel-a-pierrefeu-du-var/"
     },
     {
-      "id": "paul-ricard-4-heures-du-castellet-elms-1-mai-2027",
-      "title": "4 HEURES DU CASTELLET ELMS - 1 MAI 2027",
-      "start": "2026-12-10",
-      "end": "2026-12-11",
-      "dept": "83",
-      "city": "Le Castellet",
-      "address": "Circuit Paul Ricard, Le Castellet (83)",
-      "category": "auto",
-      "autoType": "Auto",
-      "desc": "Événement annoncé par le Circuit Paul Ricard.",
-      "url": "https://www.circuitpaulricard.com/fr/evenements/4-heures-du-castellet-elms-1-mai-2027"
-    },
-    {
       "id": "paul-ricard-curbstone-race-testing-10-11-decembre-2026",
-      "title": "CURBSTONE - RACE TESTING - 10 & 11 DÉCEMBRE 2026",
+      "title": "Curbstone Race Testing",
       "start": "2026-12-10",
       "end": "2026-12-11",
       "dept": "83",
@@ -266,99 +253,8 @@
       "url": "https://www.circuitpaulricard.com/fr/evenements/curbstone-race-testing-10-11-decembre-2026"
     },
     {
-      "id": "paul-ricard-grand-prix-camions-du-castellet-22-23-mai-2027",
-      "title": "GRAND-PRIX CAMIONS DU CASTELLET - 22 & 23 MAI 2027",
-      "start": "2026-12-10",
-      "end": "2026-12-11",
-      "dept": "83",
-      "city": "Le Castellet",
-      "address": "Circuit Paul Ricard, Le Castellet (83)",
-      "category": "auto",
-      "autoType": "Camions",
-      "desc": "Événement annoncé par le Circuit Paul Ricard.",
-      "url": "https://www.circuitpaulricard.com/fr/evenements/grand-prix-camions-du-castellet-22-23-mai-2027"
-    },
-    {
-      "id": "paul-ricard-gt-world-challenge-powered-by-aws-17-18-avril-2027",
-      "title": "GT WORLD CHALLENGE POWERED BY AWS - 17 & 18 AVRIL 2027",
-      "start": "2026-12-10",
-      "end": "2026-12-11",
-      "dept": "83",
-      "city": "Le Castellet",
-      "address": "Circuit Paul Ricard, Le Castellet (83)",
-      "category": "auto",
-      "autoType": "Auto",
-      "desc": "Événement annoncé par le Circuit Paul Ricard.",
-      "url": "https://www.circuitpaulricard.com/fr/evenements/gt-world-challenge-powered-by-aws-17-18-avril-2027"
-    },
-    {
-      "id": "paul-ricard-journee-circuit-open-pit-lane-28-juin-2027",
-      "title": "JOURNEE CIRCUIT OPEN PIT LANE - 28 JUIN 2027",
-      "start": "2026-12-10",
-      "end": "2026-12-11",
-      "dept": "83",
-      "city": "Le Castellet",
-      "address": "Circuit Paul Ricard, Le Castellet (83)",
-      "category": "auto",
-      "autoType": "Auto",
-      "desc": "Événement annoncé par le Circuit Paul Ricard.",
-      "url": "https://www.circuitpaulricard.com/fr/evenements/journee-circuit-open-pit-lane-28-juin-2027"
-    },
-    {
-      "id": "paul-ricard-paragraph-5-test-days",
-      "title": "PARAGRAPH 5 TEST DAYS - 12 & 13 FEVRIER 2027",
-      "start": "2026-12-10",
-      "end": "2026-12-11",
-      "dept": "83",
-      "city": "Le Castellet",
-      "address": "Circuit Paul Ricard, Le Castellet (83)",
-      "category": "auto",
-      "autoType": "Auto",
-      "desc": "12 F&Eacute;VRIER 2027 PARAGRAPH 5 TEST DAYS - 12 & 13 FEVRIER 2027 12 F&eacute;v 2027 > 13 F&eacute;v 2027 Trac&eacute; 1C-V2 (avec chicane). Traditionnel rendez-vous d&rsquo;ouverture de la saison, ces journ&eacute;es d&rsquo;essa",
-      "url": "https://www.circuitpaulricard.com/fr/evenements/paragraph-5-test-days"
-    },
-    {
-      "id": "paul-ricard-paragraph-5-test-days-20-21-mars-2027",
-      "title": "PARAGRAPH 5 TEST DAYS - 20 & 21 MARS 2027",
-      "start": "2026-12-10",
-      "end": "2026-12-11",
-      "dept": "83",
-      "city": "Le Castellet",
-      "address": "Circuit Paul Ricard, Le Castellet (83)",
-      "category": "auto",
-      "autoType": "Auto",
-      "desc": "Événement annoncé par le Circuit Paul Ricard.",
-      "url": "https://www.circuitpaulricard.com/fr/evenements/paragraph-5-test-days-20-21-mars-2027"
-    },
-    {
-      "id": "paul-ricard-paragraph-5-test-days-9-10-novembre-2027",
-      "title": "PARAGRAPH 5 TEST DAYS - 9 & 10 NOVEMBRE 2027",
-      "start": "2026-12-10",
-      "end": "2026-12-11",
-      "dept": "83",
-      "city": "Le Castellet",
-      "address": "Circuit Paul Ricard, Le Castellet (83)",
-      "category": "auto",
-      "autoType": "Auto",
-      "desc": "Événement annoncé par le Circuit Paul Ricard.",
-      "url": "https://www.circuitpaulricard.com/fr/evenements/paragraph-5-test-days-9-10-novembre-2027"
-    },
-    {
-      "id": "paul-ricard-track-days-sports-promotion-27-28-fevrier-2027",
-      "title": "TRACK DAYS SPORTS PROMOTION - 27 & 28 FEVRIER 2027",
-      "start": "2026-12-10",
-      "end": "2026-12-11",
-      "dept": "83",
-      "city": "Le Castellet",
-      "address": "Circuit Paul Ricard, Le Castellet (83)",
-      "category": "auto",
-      "autoType": "Auto",
-      "desc": "Événement annoncé par le Circuit Paul Ricard.",
-      "url": "https://www.circuitpaulricard.com/fr/evenements/track-days-sports-promotion-27-28-fevrier-2027"
-    },
-    {
       "id": "paul-ricard-finale-dimanche-open-kart-13-decembre-2026",
-      "title": "FINALE DIMANCHE OPEN KART - 13 DÉCEMBRE 2026",
+      "title": "Finale Dimanche Open Kart",
       "start": "2026-12-13",
       "end": "2026-12-13",
       "dept": "83",
@@ -445,6 +341,71 @@
       "url": "https://cotedazurfrance.fr/offres/mon-week-end-aux-musees-nice-fr-5298108/"
     },
     {
+      "id": "paul-ricard-paragraph-5-test-days",
+      "title": "Paragraph 5 Test Days",
+      "start": "2027-02-12",
+      "end": "2027-02-13",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "12 F&Eacute;VRIER 2027 PARAGRAPH 5 TEST DAYS - 12 & 13 FEVRIER 2027 12 F&eacute;v 2027 > 13 F&eacute;v 2027 Trac&eacute; 1C-V2 (avec chicane). Traditionnel rendez-vous d&rsquo;ouverture de la saison, ces journ&eacute;es d&rsquo;essa",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/paragraph-5-test-days"
+    },
+    {
+      "id": "paul-ricard-track-days-sports-promotion-27-28-fevrier-2027",
+      "title": "Track Days Sports Promotion",
+      "start": "2027-02-27",
+      "end": "2027-02-28",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/track-days-sports-promotion-27-28-fevrier-2027"
+    },
+    {
+      "id": "paul-ricard-paragraph-5-test-days-20-21-mars-2027",
+      "title": "Paragraph 5 Test Days",
+      "start": "2027-03-20",
+      "end": "2027-03-21",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/paragraph-5-test-days-20-21-mars-2027"
+    },
+    {
+      "id": "paul-ricard-gt-world-challenge-powered-by-aws-17-18-avril-2027",
+      "title": "Gt World Challenge Powered By Aws",
+      "start": "2027-04-17",
+      "end": "2027-04-18",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/gt-world-challenge-powered-by-aws-17-18-avril-2027"
+    },
+    {
+      "id": "paul-ricard-4-heures-du-castellet-elms-1-mai-2027",
+      "title": "4 Heures Du Castellet Elms",
+      "start": "2027-05-01",
+      "end": "2027-05-01",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/4-heures-du-castellet-elms-1-mai-2027"
+    },
+    {
       "id": "2027-05-01-monaco-eprix",
       "title": "Monaco E-Prix (Formule E)",
       "start": "2027-05-01",
@@ -459,7 +420,7 @@
     },
     {
       "id": "paul-ricard-grand-prix-des-legendes-15-16-mai-2027",
-      "title": "GRAND PRIX DES LÉGENDES - 15 & 16 MAI 2027",
+      "title": "Grand Prix Des Legendes",
       "start": "2027-05-15",
       "end": "2027-05-16",
       "dept": "83",
@@ -469,6 +430,19 @@
       "autoType": "Auto",
       "desc": "Événement annoncé par le Circuit Paul Ricard.",
       "url": "https://www.circuitpaulricard.com/fr/evenements/grand-prix-des-legendes-15-16-mai-2027"
+    },
+    {
+      "id": "paul-ricard-grand-prix-camions-du-castellet-22-23-mai-2027",
+      "title": "Grand Prix Camions Du Castellet",
+      "start": "2027-05-22",
+      "end": "2027-05-23",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Camions",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/grand-prix-camions-du-castellet-22-23-mai-2027"
     },
     {
       "id": "2027-06-03-gp-monaco-f1",
@@ -482,6 +456,32 @@
       "autoType": "Formule 1",
       "desc": "La billetterie 2027 est ouverte.",
       "url": "https://acm.mc/en/epreuves"
+    },
+    {
+      "id": "paul-ricard-journee-circuit-open-pit-lane-28-juin-2027",
+      "title": "Journee Circuit Open Pit Lane",
+      "start": "2027-06-28",
+      "end": "2027-06-28",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/journee-circuit-open-pit-lane-28-juin-2027"
+    },
+    {
+      "id": "paul-ricard-paragraph-5-test-days-9-10-novembre-2027",
+      "title": "Paragraph 5 Test Days",
+      "start": "2027-11-09",
+      "end": "2027-11-10",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/paragraph-5-test-days-9-10-novembre-2027"
     }
   ]
 }
