@@ -1,5 +1,15 @@
 # Mise en place du collecteur Nos Sorties
 
+Cette fonction Supabase est un prototype facultatif. **La collecte directe du Circuit Paul Ricard est désormais assurée séparément par GitHub Actions**, sans clé API ni service payant.
+
+## Collecte officielle Paul Ricard (sans Supabase)
+- Script : `scripts/collect-paul-ricard.mjs`
+- Workflow : `.github/workflows/collect-paul-ricard.yml`
+- Lecture de la page officielle « Prochains événements » et des fiches de chaque événement.
+- Fusion des événements officiels dans `data/events.json`, sans effacer les autres sorties.
+- Exécution quotidienne à 05:15 UTC (06:15 en hiver en France), une fois le workflow présent sur `main`; lancement manuel possible depuis GitHub Actions.
+- Le dépôt étant public, cette courte tâche GitHub Actions ne nécessite aucun service externe ni secret payant.
+
 Cette version prototype collecte des articles RSS et expose une route GET JSON compatible avec le format que l'application consomme actuellement.
 
 ## 1. Créer la table
@@ -30,7 +40,7 @@ Configurer une tâche Supabase Cron (ou un service de planification gratuit) pou
 Après un POST de collecte, vérifier le JSON de retour : `ok`, `processed`, `ignored` et `errors`. En cas d'échec d'une ou plusieurs sources, la fonction renvoie un statut HTTP 502 avec le détail des erreurs, au lieu de signaler un succès HTTP trompeur. Les liens RSS Atom (liens en texte et attribut `href`) sont pris en charge; l'URL sert aussi de clé stable d'événement.
 
 ## 6. Limites
-- Sept requêtes RSS Google News ciblent désormais les agendas 06, 83, Monaco, rallyes, festivals/concerts, foires/marchés et événements sportifs. Ce sont des requêtes RSS de découverte, pas des sources officielles, et elles peuvent retourner des articles hors sujet.\n- RSS Google News ne fournit pas nécessairement les dates précises des événements ni leur ville dans le titre/description.
+- Dix flux Google News ciblent les agendas 06, 83, Monaco, rallyes, courses de côte/slaloms, événements moto, quad, festivals/concerts, foires/marchés et événements sportifs. Les sports mécaniques sont classés dans « Auto » avec un préfixe de type (Auto, Moto, Quad ou Course de côte). La collecte officielle Paul Ricard est gérée par le workflow GitHub décrit en tête de ce document. Ce sont des requêtes RSS de découverte, pas des sources officielles, et elles peuvent retourner des articles hors sujet.\n- RSS Google News ne fournit pas nécessairement les dates précises des événements ni leur ville dans le titre/description.
 - Le filtrage actuel par liste de villes est rudimentaire et peut attribuer une mauvaise zone ou ignorer un événement.
 - La collecte n'est pas exhaustive; compléter progressivement avec des sources officielles d'organisateurs, offices de tourisme, salles et rallyes.
 - Les événements dont la date est inconnue sont exclus du flux public pour éviter les éléments incomplets. Le collecteur recherche une date explicite dans le titre ou la description (formats français courants) et n'utilise plus la date de publication de l'article comme date de l'événement, ce qui évite une source majeure de faux événements.
