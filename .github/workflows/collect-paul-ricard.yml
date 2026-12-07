@@ -1,0 +1,40 @@
+name: Collecte officielle Paul Ricard
+
+on:
+  schedule:
+    - cron: "15 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main, feature/refonte-gratuite]
+    paths:
+      - "scripts/collect-paul-ricard.mjs"
+      - ".github/workflows/collect-paul-ricard.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Préparer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Lire le calendrier officiel
+        run: node scripts/collect-paul-ricard.mjs
+      - name: Vérifier les événements
+        run: node scripts/check-events.mjs
+      - name: Enregistrer les nouveautés
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data/events.json; then
+            echo "Aucun changement dans les événements."
+          else
+            git add data/events.json
+            git commit -m "Actualiser les événements du Circuit Paul Ricard"
+            git push
+          fi
