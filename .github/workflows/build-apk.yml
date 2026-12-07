@@ -2,7 +2,7 @@ name: Construire l'APK
 
 on:
   push:
-    branches: [main, feature/automated-event-collector, feature/refonte-gratuite]
+    branches: [main, feature/automated-event-collector, feature/refonte-gratuite, feature/auto-banners-and-updates]
     paths: ["www/**", "android/**", "data/**", "supabase/**", "docs/**", "scripts/**", "capacitor.config.json", "package.json", "package-lock.json", ".github/workflows/build-apk.yml"]
   workflow_dispatch:
 
