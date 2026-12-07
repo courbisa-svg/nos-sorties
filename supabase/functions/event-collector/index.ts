@@ -25,10 +25,13 @@ function parseOfficialItems(html:string){
  const out:any[]=[];const re=/<a\b[^>]*href=["'](\/fr\/evenements\/[^"'?#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;let m;
  while((m=re.exec(html))!==null){const plain=decode(m[2]);if(!/20\d{2}/.test(plain))continue;
   const url=new URL(m[1],"https://www.circuitpaulricard.com").href;
-  out.push({title:plain.slice(0,180),description:plain.slice(0,1200),date:"",url});
+  const slug=m[1].split("/").pop()||"";
+  const cleanTitle=slug.replace(/-\\d{1,2}(?:-\\d{1,2})?-(?:janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)-20\\d{2}$/i,"").replace(/-/g," ").replace(/\\b\\w/g,x=>x.toUpperCase());
+  out.push({title:cleanTitle||plain.slice(0,180),description:plain.slice(0,1200),date:"",url});
  }
  return out;
 }
+function dateRangeEnd(s:string,start:string){const text=normalize(s);const re=/\b(\d{1,2})\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\s+(20\d{2})\b/g;const months=["janvier","fevrier","mars","avril","mai","juin","juillet","aout","septembre","octobre","novembre","decembre"];let m,last=start;while((m=re.exec(text))!==null){const d=validDate(+m[3],months.indexOf(m[2])+1,+m[1]);if(d&&d>=start&&d>last)last=d;}return last;}
 function dateValue(s:string){if(!s)return null;let m=s.match(/\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b/);if(m)return validDate(+m[1],+m[2],+m[3]);m=s.match(/\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b/);if(m)return validDate(+m[3],+m[2],+m[1]);const text=normalize(s);const months=["janvier","fevrier","mars","avril","mai","juin","juillet","aout","septembre","octobre","novembre","decembre"];m=text.match(/\b(\d{1,2})\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\s+(20\d{2})\b/);if(m)return validDate(+m[3],months.indexOf(m[2])+1,+m[1]);m=text.match(/\b(\d{1,2})\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\b/);if(m){const now=new Date(),y=now.getUTCFullYear(),md=months.indexOf(m[2])+1,d=+m[1];let candidate=validDate(y,md,d);if(candidate&&candidate<now.toISOString().slice(0,10))candidate=validDate(y+1,md,d);return candidate;}m=text.match(/\b(\d{1,2})[./-](\d{1,2})\b/);if(m){const now=new Date(),y=now.getUTCFullYear(),md=+m[2],d=+m[1];let candidate=validDate(y,md,d);if(candidate&&candidate<now.toISOString().slice(0,10))candidate=validDate(y+1,md,d);return candidate;}return null;}
 function validDate(y:number,m:number,d:number){const dt=new Date(Date.UTC(y,m-1,d));if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d)return null;return dt.toISOString().slice(0,10);}
 Deno.serve(async(req)=>{
@@ -56,9 +59,9 @@ Deno.serve(async(req)=>{
    if(seenThisRun.has(eventUrl)){ignored++;continue;}seenThisRun.add(eventUrl);
    const cleanDescription=decode(item.description).slice(0,1200);
    const normalized=normalize(combined);
-   const motorType=/course de cote|montee de demonstration|montee historique|slalom automobile/.test(normalized)?"Course de côte":/quad/.test(normalized)?"Quad":/moto|motocross|enduro|trial|bol d or|superbike|supersport|motard/.test(normalized)?"Moto":/rally|wrc|rallye|course automobile|motorsport|gt world|endurance|formule|karting|circuit|voiture|auto/.test(normalized)?"Auto":"";
+   const motorType=/course de cote|montee de demonstration|montee historique|slalom automobile/.test(normalized)?"Course de côte":/quad/.test(normalized)?"Quad":/moto|motocross|enduro|trial|bol d or|superbike|supersport|motard/.test(normalized)?"Moto":/rally|wrc|rallye|course automobile|motorsport|gt world|\\bgt\\b|\\blmp\\b|endurance|formule|kart|track days|test days|race testing|camions|truck|circuit|voiture|auto/.test(normalized)?"Auto":"";
    const description=(motorType?"["+motorType+"] ":"")+cleanDescription;
-   const row={id:eventUrl,title:decode(item.title),start_date:d,end_date:d,city,dept,category:motorType?"auto":/concert|musique|spectacle musical/i.test(combined)?"concert":/festival/i.test(combined)?"fete":/trail|course a pied|sport|marathon|cycl|randonnee/i.test(combined)?"sport":/brocante|vide.grenier/i.test(combined)?"brocante":/foire|salon|marche/i.test(combined)?"marche":/theatre|exposition|musee|culture/i.test(combined)?"culture":"autre",description,url:eventUrl,source_name:src.name,source_url:src.url,last_seen_at:new Date().toISOString()};
+   const row={id:eventUrl,title:decode(item.title),start_date:d,end_date:dateRangeEnd(combined,d),city,dept,category:motorType?"auto":/concert|musique|spectacle musical/i.test(combined)?"concert":/festival/i.test(combined)?"fete":/trail|course a pied|sport|marathon|cycl|randonnee/i.test(combined)?"sport":/brocante|vide.grenier/i.test(combined)?"brocante":/foire|salon|marche/i.test(combined)?"marche":/theatre|exposition|musee|culture/i.test(combined)?"culture":"autre",description,url:eventUrl,source_name:src.name,source_url:src.url,last_seen_at:new Date().toISOString()};
    const {error}=await supabase.from("events_auto").upsert(row,{onConflict:"url"});if(error)throw error;processed++;
   }
  }catch(e){errors.push(src.name+": "+String(e));}}
