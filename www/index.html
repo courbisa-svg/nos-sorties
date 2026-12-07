@@ -397,7 +397,7 @@ h3.group:after{content:"";height:1px;flex:1;background:var(--line)}
   function readPrefs(){try{var p=JSON.parse(localStorage.getItem(PREF_KEY)||"{}");return {cats:Array.isArray(p.cats)?p.cats:[],free:!!p.free}}catch(e){return {cats:[],free:false}}}
   var prefs=readPrefs();
   function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs))}catch(e){toast("Impossible d’enregistrer les préférences.")}}
-  function matchesPreferences(ev){if(prefs.cats.length&&prefs.cats.indexOf(ev.category)<0)return false;if(prefs.free&&!/gratuit|libre|0\\s*€/i.test(ev.price||""))return false;return true;}
+  function matchesPreferences(ev){if(prefs.cats.length&&prefs.cats.indexOf(ev.category)<0)return false;if(prefs.free&&!/gratuit|libre|0\s*€/i.test(ev.price||""))return false;return true;}
 
   // Accepte aussi une adresse copiée avec /rest/v1, une barre finale ou des espaces
   var SB_URL=String(CFG.SUPABASE_URL||"").trim().replace(/\/(rest|auth)\/v1\/?$/,"").replace(/\/+$/,"");
