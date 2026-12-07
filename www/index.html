@@ -722,7 +722,7 @@ h3.group:after{content:"";height:1px;flex:1;background:var(--line)}
   }
   function viewFav(root){
     root.appendChild(searchBox());
-    var evs=state.events.filter(function(e){return fav(e.id).tente&&upcoming(e)&&matchesSearch(e)}).sort(sortEv);
+    var evs=state.events.filter(function(e){return fav(e.id).tente&&upcoming(e)&&matchesSearch(e)&&matchesPreferences(e)}).sort(sortEv);
     var go=evs.filter(function(e){return fav(e.id).go}),maybe=evs.filter(function(e){return !fav(e.id).go});
     root.appendChild(sectionH("Nos envies",go.length+" prévue"+(go.length>1?"s":"")+" · "+maybe.length+" à voir"));
     if(!evs.length){root.appendChild(empty("heart",state.search?"Aucun résultat":"Pas encore d'envies",state.search?"Aucune envie ne correspond à cette recherche.":"Touchez le cœur sur un événement pour le garder ici. Vous voyez tous les deux la même liste."));return}
