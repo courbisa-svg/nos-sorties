@@ -27,7 +27,7 @@ function normalize(value) {
 }
 
 const monthNumbers = new Map([
-  ["janvier", 1], ["janv", 1], ["fevrier", 2], ["fevr", 2], ["mars", 3],
+  ["janvier", 1], ["janv", 1], ["fevrier", 2], ["fevr", 2], ["fev", 2], ["mars", 3],
   ["avril", 4], ["avr", 4], ["mai", 5], ["juin", 6], ["juillet", 7],
   ["juil", 7], ["aout", 8], ["septembre", 9], ["sept", 9], ["octobre", 10],
   ["oct", 10], ["novembre", 11], ["nov", 11], ["decembre", 12], ["dec", 12],
@@ -36,7 +36,7 @@ const monthNumbers = new Map([
 function extractDates(value) {
   const text = normalize(value);
   const found = [];
-  const re = /\b(\d{1,2})\s+(janvier|janv|fevrier|fevr|mars|avril|avr|mai|juin|juillet|juil|aout|septembre|sept|octobre|oct|novembre|nov|decembre|dec)\s+(20\d{2})\b/g;
+  const re = /\b(\d{1,2})\s+(janvier|janv|fevrier|fevr|fev|mars|avril|avr|mai|juin|juillet|juil|aout|septembre|sept|octobre|oct|novembre|nov|decembre|dec)\s+(20\d{2})\b/g;
   let match;
   while ((match = re.exec(text)) !== null) {
     const day = Number(match[1]);
@@ -100,14 +100,12 @@ while ((match = linkPattern.exec(html)) !== null) {
   if (!slug || !/20\d{2}/.test(content)) continue;
 
   let dates = extractDates(content);
-  if (!dates.length) {
-    const slugDate = slug.match(/-(\d{1,2})(?:-(\d{1,2}))?-(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)-20(\d{2})$/i);
-    if (slugDate) {
-      const month = monthNumbers.get(slugDate[3]);
-      const year = 2000 + Number(slugDate[4]);
-      const toIso = (day) => new Date(Date.UTC(year, month - 1, Number(day))).toISOString().slice(0, 10);
-      dates = [toIso(slugDate[1]), toIso(slugDate[2] || slugDate[1])].sort();
-    }
+  const slugDate = slug.match(/-(\d{1,2})(?:-(\d{1,2}))?-(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)-20(\d{2})$/i);
+  if (slugDate) {
+    const month = monthNumbers.get(slugDate[3]);
+    const year = 2000 + Number(slugDate[4]);
+    const toIso = (day) => new Date(Date.UTC(year, month - 1, Number(day))).toISOString().slice(0, 10);
+    dates = [toIso(slugDate[1]), toIso(slugDate[2] || slugDate[1])].sort();
   }
   if (!dates.length) continue;
 
