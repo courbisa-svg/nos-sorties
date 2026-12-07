@@ -78,7 +78,7 @@ function classify(text) {
   if (/cyclisme|cycliste|running|course a pied|marathon|trail|sunset run/.test(value)) {
     return { category: "sport" };
   }
-  if (/gt|lmp|rally|racing|course|competition|circuit|track|test days|endurance|formule|automobile|voiture|auto/.test(value)) {
+  if (/gt|lmp|elms|rally|racing|race testing|curbstone|course|competition|grand prix|heures du castellet|circuit|track|test days|endurance|formule|automobile|voiture|auto/.test(value)) {
     return { category: "auto", autoType: "Auto" };
   }
   return { category: "autre" };
@@ -133,6 +133,33 @@ while ((match = linkPattern.exec(html)) !== null) {
     desc: description || "Événement annoncé par le Circuit Paul Ricard.",
     url,
   });
+}
+
+// Les fiches détaillées officielles permettent de confirmer les dates exactes,
+ // notamment lorsque la carte de la liste n'affiche qu'une date abrégée.
+for (const event of discovered.values()) {
+  try {
+    const detailResponse = await fetch(event.url, {
+      headers: { "User-Agent": "NosSorties/1.0 (free public event calendar reader)" },
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!detailResponse.ok) continue;
+    const detailHtml = await detailResponse.text();
+    const heading = detailHtml.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+    if (heading) {
+      const detailTitle = plainText(heading[1]);
+      if (detailTitle.length >= 5) event.title = detailTitle;
+    }
+    const headingEnd = detailHtml.search(/<\/h1>/i);
+    const detailSection = detailHtml.slice(headingEnd >= 0 ? headingEnd : 0, (headingEnd >= 0 ? headingEnd : 0) + 4500);
+    const detailDates = extractDates(plainText(detailSection));
+    if (detailDates.length) {
+      event.start = detailDates[0];
+      event.end = detailDates.length > 1 ? detailDates[1] : detailDates[0];
+    }
+  } catch (error) {
+    console.warn("Fiche officielle non disponible, conservation des dates de liste :", event.url, String(error));
+  }
 }
 
 if (!discovered.size) {
