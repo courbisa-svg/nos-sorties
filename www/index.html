@@ -891,9 +891,19 @@ h3.group:after{content:"";height:1px;flex:1;background:var(--line)}
     var mapBox=el("div",{id:"events-map",class:"events-map","aria-label":"Carte des événements à venir"});
     root.appendChild(mapBox);
     root.appendChild(el("p",{class:"map-note",text:"Les marqueurs indiquent la commune de l'événement ; leur position est indicative et ne remplace pas l'adresse exacte."}));
-    if(!located.length){root.appendChild(empty("map","Aucun événement cartographié","Aucune commune reconnue pour ces filtres. Essayez un autre département ou une autre recherche."));return}
-    root.appendChild(sectionH("Événements à proximité",located.length+" résultat"+(located.length>1?"s":"")));
-    root.appendChild(listOf(located,function(ev){return card(ev,null)}));
+    if(!located.length){
+      root.appendChild(empty("map",evs.length?"Aucun événement cartographié":"Aucune sortie à venir","La carte ne contient pas encore de commune reconnue pour cette sélection."));
+    }else{
+      root.appendChild(sectionH("Événements à proximité",located.length+" résultat"+(located.length>1?"s":"")));
+      root.appendChild(listOf(located,function(ev){return card(ev,null)}));
+    }
+    var unlocated=evs.filter(function(e){return !e.city||!mapCities[e.city]});
+    if(unlocated.length){
+      root.appendChild(sectionH("Autres événements",unlocated.length+" non géolocalisé"+(unlocated.length>1?"s":"")));
+      root.appendChild(el("p",{class:"map-note",text:"Ces sorties restent visibles ici même si leur commune n'est pas encore positionnée sur la carte."}));
+      root.appendChild(listOf(unlocated,function(ev){return card(ev,null)}));
+    }
+    if(!located.length)return;
     loadLeaflet().then(function(L){
       if(!document.getElementById("events-map")||state.tab!=="map")return;
       var node=document.getElementById("events-map");
