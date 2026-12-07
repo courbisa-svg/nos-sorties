@@ -675,7 +675,8 @@ h3.group:after{content:"";height:1px;flex:1;background:var(--line)}
     if(ev.price)body.push(el("div",{class:"detail-line"},[el("strong",{text:"Tarif annoncé"}),el("span",{text:ev.price})]));
     else body.push(el("p",{class:"detail-muted",text:"Tarif non communiqué dans les informations disponibles."}));
     var actions=[];
-    if(ev.url)actions.push(el("a",{class:"btn primary",href:ev.url,target:"_blank",rel:"noopener"},["Site officiel"]));
+    actions.push(el("button",{class:"btn primary",onclick:function(){addToAgenda(ev,null)}},["Ajouter à mon agenda"]));
+    if(ev.url)actions.push(el("a",{class:"btn soft",href:ev.url,target:"_blank",rel:"noopener"},["Site officiel"]));
     if(ev.address||ev.city)actions.push(el("a",{class:"btn soft",href:"https://www.openstreetmap.org/search?query="+encodeURIComponent(ev.address||ev.city),target:"_blank",rel:"noopener"},["Voir sur la carte"]));
     actions.push(el("button",{class:"btn soft",onclick:function(){shareEvent(ev)}},["Partager"]));
     body.push(el("div",{class:"detail-actions"},actions));
