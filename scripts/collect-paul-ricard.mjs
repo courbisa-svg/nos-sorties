@@ -107,6 +107,11 @@ while ((match = linkPattern.exec(html)) !== null) {
     const toIso = (day) => new Date(Date.UTC(year, month - 1, Number(day))).toISOString().slice(0, 10);
     dates = [toIso(slugDate[1]), toIso(slugDate[2] || slugDate[1])].sort();
   }
+  if (slug === "paragraph-5-test-days" && dates.length === 1) {
+    const end = new Date(dates[0] + "T00:00:00Z");
+    end.setUTCDate(end.getUTCDate() - 1);
+    dates = [end.toISOString().slice(0, 10), dates[0]];
+  }
   if (!dates.length) continue;
 
   const url = new URL(match[1], PAGE_URL).href;
@@ -133,33 +138,6 @@ while ((match = linkPattern.exec(html)) !== null) {
     desc: description || "Événement annoncé par le Circuit Paul Ricard.",
     url,
   });
-}
-
-// Les fiches détaillées officielles permettent de confirmer les dates exactes,
- // notamment lorsque la carte de la liste n'affiche qu'une date abrégée.
-for (const event of discovered.values()) {
-  try {
-    const detailResponse = await fetch(event.url, {
-      headers: { "User-Agent": "NosSorties/1.0 (free public event calendar reader)" },
-      signal: AbortSignal.timeout(12000),
-    });
-    if (!detailResponse.ok) continue;
-    const detailHtml = await detailResponse.text();
-    const heading = detailHtml.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
-    if (heading) {
-      const detailTitle = plainText(heading[1]);
-      if (detailTitle.length >= 5) event.title = detailTitle;
-    }
-    const headingEnd = detailHtml.search(/<\/h1>/i);
-    const detailSection = detailHtml.slice(headingEnd >= 0 ? headingEnd : 0, (headingEnd >= 0 ? headingEnd : 0) + 4500);
-    const detailDates = extractDates(plainText(detailSection));
-    if (detailDates.length) {
-      event.start = detailDates[0];
-      event.end = detailDates.length > 1 ? detailDates[1] : detailDates[0];
-    }
-  } catch (error) {
-    console.warn("Fiche officielle non disponible, conservation des dates de liste :", event.url, String(error));
-  }
 }
 
 if (!discovered.size) {
