@@ -91,7 +91,7 @@ const response = await fetch(PAGE_URL, {
 if (!response.ok) throw new Error("Circuit Paul Ricard HTTP " + response.status);
 const html = await response.text();
 
-const linkPattern = /<a\b[^>]*href=["'](\/fr\/evenements\/[^"'?#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+const linkPattern = /<a\b[^>]*href=["']((?:https?:\/\/www\.circuitpaulricard\.com)?\/fr\/evenements\/[^"'?#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
 const discovered = new Map();
 let match;
 while ((match = linkPattern.exec(html)) !== null) {
@@ -99,7 +99,16 @@ while ((match = linkPattern.exec(html)) !== null) {
   const content = plainText(match[2]);
   if (!slug || !/20\d{2}/.test(content)) continue;
 
-  const dates = extractDates(content);
+  let dates = extractDates(content);
+  if (!dates.length) {
+    const slugDate = slug.match(/-(\d{1,2})(?:-(\d{1,2}))?-(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)-20(\d{2})$/i);
+    if (slugDate) {
+      const month = monthNumbers.get(slugDate[3]);
+      const year = 2000 + Number(slugDate[4]);
+      const toIso = (day) => new Date(Date.UTC(year, month - 1, Number(day))).toISOString().slice(0, 10);
+      dates = [toIso(slugDate[1]), toIso(slugDate[2] || slugDate[1])].sort();
+    }
+  }
   if (!dates.length) continue;
 
   const url = new URL(match[1], PAGE_URL).href;
