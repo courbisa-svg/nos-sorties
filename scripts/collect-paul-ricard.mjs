@@ -97,7 +97,7 @@ let match;
 while ((match = linkPattern.exec(html)) !== null) {
   const slug = match[1].split("/").filter(Boolean).pop() || "";
   const content = plainText(match[2]);
-  if (!slug || !/20\d{2}/.test(content)) continue;
+  if (!slug) continue;
 
   let dates = extractDates(content);
   const slugDate = slug.match(/-(\d{1,2})(?:-(\d{1,2}))?-(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)-20(\d{2})$/i);
