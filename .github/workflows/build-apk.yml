@@ -36,22 +36,23 @@ jobs:
           sed -i "s|__SUPABASE_URL__|${SUPABASE_URL}|; s|__SUPABASE_ANON_KEY__|${SUPABASE_ANON_KEY}|; s|__EVENTS_URL__|${EVENTS_URL}|" www/config.js
           if grep -qE "__(SUPABASE|EVENTS)" www/config.js; then echo "Configuration placeholder non résolu"; exit 1; fi
       - run: npx cap sync android
-      - name: Préparer la signature persistante (version officielle) ou temporaire (test)
+      - name: Préparer la même signature pour toutes les versions
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD_SECRET: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          if [ "${GITHUB_REF}" = "refs/heads/main" ]; then
-            if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD_SECRET" ]; then
-              echo "Secrets de signature persistante manquants pour la version officielle."
-              exit 1
-            fi
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD_SECRET" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
             echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD_SECRET" >> "$GITHUB_ENV"
+            echo "Signature persistante utilisée : mise à jour par-dessus autorisée."
+          elif [ "${GITHUB_REF}" = "refs/heads/main" ]; then
+            echo "Secrets de signature persistante manquants pour la version officielle."
+            exit 1
           else
             KEYSTORE_PASSWORD="$(openssl rand -base64 24)"
             echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
             keytool -genkeypair -keystore android/app/release.keystore -alias nossorties -keyalg RSA -keysize 2048 -validity 10000 -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" -dname "CN=Nos sorties, C=FR"
+            echo "Attention : APK de test temporaire, non compatible avec la mise à jour de la version officielle."
           fi
       - name: Compilation
         working-directory: android
