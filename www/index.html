@@ -659,7 +659,7 @@ body{background:var(--bg)}
   };
   function ic(name){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+P[name]+'</svg>'}
   function icEl(name){var s=document.createElement("span");s.style.display="contents";s.innerHTML=ic(name);return s}
-  function logoImg(){var img=document.createElement("img");img.src="www/assets/branding/logo-final.png";img.alt="Logo de l’application";img.loading="eager";img.onerror=function(){var fallback=document.createElement("span");fallback.className="logo-fallback";fallback.textContent="NS";img.replaceWith(fallback)};return img}
+  function logoImg(){var img=document.createElement("img");img.src="www/assets/branding/file_00000000f1848210b4216bac58abedae.png";img.alt="Logo de l’application";img.loading="eager";img.onerror=function(){var fallback=document.createElement("span");fallback.className="logo-fallback";fallback.textContent="NS";img.replaceWith(fallback)};return img}
   function toast(msg){state.toast=msg;render();setTimeout(function(){if(state.toast===msg){state.toast=null;render()}},3500)}
 
   // ---------- illustrations ----------
