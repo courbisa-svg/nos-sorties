@@ -397,6 +397,76 @@ h3.group:after{content:"";height:1px;flex:1;background:var(--line)}
 .detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 @media(min-width:600px){.detail-overlay{align-items:center}.detail-panel{max-height:82vh}}
 
+
+/* ---------- direction artistique Nos sorties / inspiration Melimelo ---------- */
+:root{
+  --bg:#f2f0ec;--surface:#fffefa;--surface-2:#e9e7e1;--ink:#203b37;--muted:#71807a;--line:#e2dfd7;
+  --primary:#20413d;--primary-soft:#e4eeea;--on-primary:#fffefa;
+  --sun:#efc86e;--sun-soft:#fbf1d8;--sun-ink:#795c20;
+  --race:#e37371;--race-soft:#f9e6e3;
+  --ok:#3d8870;--ok-soft:#e1f1e9;--on-ok:#fff;
+  --shadow:0 3px 12px rgba(32,65,61,.045),0 12px 30px rgba(32,65,61,.065);
+  --shadow-lg:0 18px 44px rgba(32,65,61,.14);
+  --nav:rgba(255,254,250,.92);
+  --r:22px;
+}
+[data-theme="dark"]{
+  --bg:#14211f;--surface:#1d302c;--surface-2:#263b36;--ink:#f2f0ec;--muted:#a9b8b0;--line:#354b44;
+  --primary:#8fc4b5;--primary-soft:#29443d;--on-primary:#14211f;
+  --sun:#efc86e;--sun-soft:#493d25;--sun-ink:#f4d995;
+  --race:#ed9690;--race-soft:#482d2b;
+  --ok:#82c9a9;--ok-soft:#24483a;--on-ok:#10271d;
+  --nav:rgba(29,48,44,.94);
+  --shadow:0 4px 14px rgba(0,0,0,.2),0 16px 38px rgba(0,0,0,.16);
+  --shadow-lg:0 20px 50px rgba(0,0,0,.42);
+}
+body{background:var(--bg);color:var(--ink)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 92% 0%,rgba(71,169,186,.09),transparent 34%),radial-gradient(ellipse at 0% 40%,rgba(239,200,110,.07),transparent 30%)}
+.appbar .logo{border-radius:16px;box-shadow:0 5px 16px rgba(32,65,61,.13)}
+.appbar h1{letter-spacing:-.05em}
+.appbar .dep{color:var(--primary)}
+.hero{border-radius:25px;box-shadow:var(--shadow-lg)}
+.hero .in{padding:22px}
+.hero .pill{background:rgba(255,254,250,.2);border:1px solid rgba(255,255,255,.22)}
+.we{border-radius:17px;box-shadow:0 3px 12px rgba(32,65,61,.045)}
+.we[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);box-shadow:0 7px 18px rgba(32,65,61,.18)}
+.chip{border-radius:13px;background:var(--surface);border-color:var(--line)}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary);box-shadow:0 4px 12px rgba(32,65,61,.14)}
+.searchbox{border-radius:16px;background:var(--surface);box-shadow:0 4px 14px rgba(32,65,61,.045)}
+.section-h h2{color:var(--ink);letter-spacing:-.045em}
+h3.group{letter-spacing:.11em;color:var(--primary)}
+.card{border-radius:22px;background:var(--surface);border-color:rgba(32,65,61,.08);box-shadow:0 7px 22px rgba(32,65,61,.065)}
+.card .cover{height:158px}
+.card .body{padding:16px;gap:9px}
+.card .title{font-size:1.04rem;letter-spacing:-.03em}
+.badge{background:#e5f1ee;color:#285d55}
+.badge.d83{background:var(--sun-soft);color:var(--sun-ink)}
+.badge.dmc{background:var(--race-soft);color:#a54e4b}
+.price{background:#f5f0e5;color:#6b5730}
+.btn{border-radius:13px}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary);box-shadow:0 4px 12px rgba(32,65,61,.14)}
+.btn.soft{background:var(--surface-2);border-color:transparent}
+.empty,form.stack{border-radius:22px;background:var(--surface)}
+.empty .ill{background:var(--primary-soft);color:var(--primary)}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;max-width:580px;left:8px;right:8px;padding:5px;border-radius:22px;background:var(--nav);border:1px solid var(--line);box-shadow:0 10px 30px rgba(32,65,61,.16)}
+.tab{min-width:0;min-height:54px;padding:6px 0 5px;gap:3px;border-radius:15px;font-size:.63rem;white-space:nowrap;letter-spacing:-.015em}
+.tab span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tab svg.i{width:19px;height:19px}
+.tab[aria-selected="true"]{background:var(--primary-soft);color:var(--primary)}
+.tab[data-tab="auto"][aria-selected="true"]{background:var(--race-soft);color:var(--race)}
+.tab .n{top:0;left:calc(50% + 4px);min-width:16px;height:16px;font-size:.58rem}
+.sheet{background:var(--surface);border-color:var(--line)}
+.acct{background:var(--surface-2)}
+@media(max-width:360px){
+  .tabs{left:6px;right:6px;padding:4px;gap:1px}
+  .tab{font-size:.59rem;min-height:51px}
+  .tab svg.i{width:18px;height:18px}
+  .wrap{padding-left:13px;padding-right:13px}
+}
+@media(min-width:600px){
+  .tabs{left:50%;right:auto;width:min(580px,calc(100% - 24px));transform:translateX(-50%)}
+}
+
 </style>
 </head>
 <body>
@@ -767,7 +837,7 @@ h3.group:after{content:"";height:1px;flex:1;background:var(--line)}
     root.appendChild(strip);
     root.appendChild(searchBox());
     root.appendChild(el("div",{class:"filters"},[
-      chipRow([["all","06 + 83"],["06","06"],["83","83"],["MC","Monaco"]],state.dept,function(v){state.dept=v;render()}),
+      chipRow([["all","Tous : 06 + 83 + Monaco"],["06","06 · Alpes-Maritimes"],["83","83 · Var"],["MC","Monaco"]],state.dept,function(v){state.dept=v;render()}),
       chipRow([["all","Tout"]].concat(Object.keys(CATS).filter(function(k){return state.events.some(function(e){return e.category===k})}).map(function(k){return [k,CATS[k]]})),state.cat,function(v){state.cat=v;render()},true)
     ]));
     root.appendChild(sectionH("Du "+fmtDay(w.fri)+" au "+fmtDay(w.sun),evs.length+" idée"+(evs.length>1?"s":"")));
@@ -977,7 +1047,7 @@ h3.group:after{content:"";height:1px;flex:1;background:var(--line)}
       box.appendChild(el("div",{class:"login-hero",html:cover("riviera")}));
       var lg=el("div",{class:"logo"});lg.appendChild(logoImg());box.appendChild(lg);
       var inner=el("div",{class:"in"});
-      inner.appendChild(el("h1",{},["Nos sorties ",el("span",{class:"dep",text:"06 · 83"})]));
+      inner.appendChild(el("h1",{},["Nos sorties ",el("span",{class:"dep",text:"06 · 83 · Monaco"})]));
       inner.appendChild(el("p",{class:"lead",text:mode.signup?"Première fois : créez le mot de passe du compte commun.":"Les bons plans du week-end, à deux."}));
       var form=el("form",{class:"stack",onsubmit:function(e){
         e.preventDefault();err.textContent="";err.style.color="";
