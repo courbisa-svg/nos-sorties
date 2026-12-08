@@ -1,4 +1,5 @@
 name: Construire l'APK
+# Rebuild pour intégrer les nouvelles ressources de l’icône Android
 # La signature persistante est partagée entre les builds de validation et les versions officielles.
 
 on:
