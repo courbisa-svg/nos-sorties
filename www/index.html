@@ -500,12 +500,14 @@ body{background:var(--bg)}
 }
 
 
-/* ---------- ajustements de finition : logo fourni et dates centrées ---------- */
+/* ---------- finitions : sélection compacte et navigation ---------- */
 .appbar .logo img,.login .logo img{object-fit:contain;background:#101817;padding:3px}
-.weekends{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-inline:12px}
-.weekends.centered{justify-content:center;flex-wrap:wrap;overflow-x:visible}
-.weekends.centered .we{flex:0 1 150px;min-width:112px;max-width:150px}
-@media(max-width:370px){.weekends.centered{gap:6px}.weekends.centered .we{flex-basis:calc(50% - 6px);min-width:0;padding:9px 5px}}
+.logo-fallback{width:100%;height:100%;display:grid;place-items:center;color:#f2f0ec;font-weight:800;font-size:1rem;letter-spacing:-.06em;background:#20413d}
+.weekends{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-inline:24px;padding-left:24px}
+.filter-select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);color:var(--ink);padding:11px 42px 11px 14px;font-size:.92rem;font-weight:700;appearance:auto}
+.tabs{padding-top:8px;padding-bottom:8px}
+.tab{min-height:48px}
+.tab svg.i{width:19px;height:19px}
 </style>
 </head>
 <body>
@@ -657,7 +659,7 @@ body{background:var(--bg)}
   };
   function ic(name){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+P[name]+'</svg>'}
   function icEl(name){var s=document.createElement("span");s.style.display="contents";s.innerHTML=ic(name);return s}
-  function logoImg(){var img=document.createElement("img");img.src="www/assets/branding/logo-final.png";img.alt="Logo de l’application";img.loading="eager";return img}
+  function logoImg(){var img=document.createElement("img");img.src="www/assets/branding/logo-final.png";img.alt="Logo de l’application";img.loading="eager";img.onerror=function(){var fallback=document.createElement("span");fallback.className="logo-fallback";fallback.textContent="NS";img.replaceWith(fallback)};return img}
   function toast(msg){state.toast=msg;render();setTimeout(function(){if(state.toast===msg){state.toast=null;render()}},3500)}
 
   // ---------- illustrations ----------
@@ -880,7 +882,7 @@ body{background:var(--bg)}
         el("span",{class:"s"},[el("span",{class:"pill",text:short.length+" sortie"+(short.length>1?"s":"")}),nAuto?el("span",{class:"pill",text:nAuto+" auto"}):null,nGo?el("span",{class:"pill",text:nGo+" prévue"+(nGo>1?"s":"")}):null])])]);
     root.appendChild(hero);
 
-    var strip=el("div",{class:"weekends"+(wks.length<=4?" centered":""),role:"group","aria-label":"Choisir un week-end"});
+    var strip=el("div",{class:"weekends",role:"group","aria-label":"Choisir un week-end"});
     wks.forEach(function(x,i){
       var n=state.events.filter(function(ev){return overlaps(ev,x)&&!isLong(ev)&&passFilters(ev)}).length;
       var hasAuto=state.events.some(function(ev){return ev.category==="auto"&&overlaps(ev,x)});
@@ -891,14 +893,18 @@ body{background:var(--bg)}
     });
     root.appendChild(strip);
     root.appendChild(searchBox());
+    var deptSelect=el("select",{class:"filter-select","aria-label":"Choisir un territoire",onchange:function(e){state.dept=e.target.value;render()}});
+    [["all","Tous les territoires"],["06","Alpes-Maritimes"],["83","Var"],["MC","Monaco"]].forEach(function(o){deptSelect.appendChild(el("option",{value:o[0],selected:state.dept===o[0],text:o[1]}))});
+    var catSelect=el("select",{class:"filter-select","aria-label":"Choisir un type d’événement",onchange:function(e){state.cat=e.target.value;render()}});
+    [["all","Tous les types"]].concat(Object.keys(CATS).filter(function(k){return state.events.some(function(e){return e.category===k})}).map(function(k){return [k,CATS[k]]})).forEach(function(o){catSelect.appendChild(el("option",{value:o[0],selected:state.cat===o[0],text:o[1]}))});
     var filterPanel=el("div",{class:"filters filter-panel"},[
       el("div",{class:"filter-group"},[
-        el("div",{class:"filter-heading"},[el("strong",{text:"Lieux"}),el("span",{text:"Où sortir ?"})]),
-        chipRow([["all","Tout le territoire"],["06","Alpes-Maritimes"],["83","Var"],["MC","Monaco"]],state.dept,function(v){state.dept=v;render()})
+        el("div",{class:"filter-heading"},[el("strong",{text:"Lieu"}),el("span",{text:"Où sortir ?"})]),
+        deptSelect
       ]),
       el("div",{class:"filter-group"},[
         el("div",{class:"filter-heading"},[el("strong",{text:"Type d’événement"}),el("span",{text:"Qu’est-ce qui vous tente ?"})]),
-        chipRow([["all","Tous les types"]].concat(Object.keys(CATS).filter(function(k){return state.events.some(function(e){return e.category===k})}).map(function(k){return [k,CATS[k]]})),state.cat,function(v){state.cat=v;render()})
+        catSelect
       ])
     ]);
     root.appendChild(filterPanel);
