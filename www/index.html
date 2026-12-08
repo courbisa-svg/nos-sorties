@@ -754,6 +754,9 @@ body{background:var(--bg)}
     if(ev.url)actions.push(el("a",{class:"btn soft",href:ev.url,target:"_blank",rel:"noopener"},["Site officiel"]));
     if(ev.address||ev.city)actions.push(el("a",{class:"btn soft",href:"https://www.openstreetmap.org/search?query="+encodeURIComponent(ev.address||ev.city),target:"_blank",rel:"noopener"},["Voir sur la carte"]));
     actions.push(el("button",{class:"btn soft",onclick:function(){shareEvent(ev)}},["Partager"]));
+    var reportTitle="Correction événement : "+ev.title;
+    var reportBody="Bonjour, je souhaite signaler une information à corriger dans Nos sorties.\n\nÉvénement : "+ev.title+"\nDate : "+dateText(ev)+"\nVille : "+(ev.city||"non précisée")+"\nLien source : "+(ev.url||"non disponible")+"\n\nCorrection à apporter :\n";
+    actions.push(el("a",{class:"btn soft",href:"https://github.com/courbisa-svg/nos-sorties/issues/new?title="+encodeURIComponent(reportTitle)+"&body="+encodeURIComponent(reportBody),target:"_blank",rel:"noopener"},["Signaler une erreur"]));
     body.push(el("div",{class:"detail-actions"},actions));
     overlay.appendChild(el("section",{class:"detail-panel",role:"dialog","aria-modal":"true","aria-label":"Détails de l’événement"},[close].concat(body)));
     document.body.appendChild(overlay);
