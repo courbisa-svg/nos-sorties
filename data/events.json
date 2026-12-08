@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T15:25:30.669Z",
+  "updatedAt": "2026-12-08T16:37:54.838Z",
   "events": [
     {
       "id": "2026-11-21-festival-danse-cannes",
@@ -354,6 +354,31 @@
       "url": "https://www.circuitpaulricard.com/fr/evenements/paragraph-5-test-days"
     },
     {
+      "id": "paul-ricard-azur-2h-25-fevrier-2027",
+      "title": "Azur 2h",
+      "start": "2027-02-25",
+      "end": "2027-02-25",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "autre",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/azur-2h-25-fevrier-2027"
+    },
+    {
+      "id": "paul-ricard-pro-days-by-curbstone-x-oreca-25-26-fevrier-2027",
+      "title": "Pro Days By Curbstone X Oreca",
+      "start": "2027-02-25",
+      "end": "2027-02-26",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/pro-days-by-curbstone-x-oreca-25-26-fevrier-2027"
+    },
+    {
       "id": "paul-ricard-track-days-sports-promotion-27-28-fevrier-2027",
       "title": "Track Days Sports Promotion",
       "start": "2027-02-27",
@@ -367,6 +392,44 @@
       "url": "https://www.circuitpaulricard.com/fr/evenements/track-days-sports-promotion-27-28-fevrier-2027"
     },
     {
+      "id": "paul-ricard-azur-2h-11-mars-2027",
+      "title": "Azur 2h",
+      "start": "2027-03-11",
+      "end": "2027-03-11",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "autre",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/azur-2h-11-mars-2027"
+    },
+    {
+      "id": "paul-ricard-curbstone-race-testing-11-12-mars-2027",
+      "title": "Curbstone Race Testing",
+      "start": "2027-03-11",
+      "end": "2027-03-12",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/curbstone-race-testing-11-12-mars-2027"
+    },
+    {
+      "id": "paul-ricard-curbstone-azur-track-test-day-13-14-mars-2027",
+      "title": "Curbstone Azur Track Test Day",
+      "start": "2027-03-13",
+      "end": "2027-03-14",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/curbstone-azur-track-test-day-13-14-mars-2027"
+    },
+    {
       "id": "paul-ricard-paragraph-5-test-days-20-21-mars-2027",
       "title": "Paragraph 5 Test Days",
       "start": "2027-03-20",
@@ -378,6 +441,31 @@
       "autoType": "Auto",
       "desc": "Événement annoncé par le Circuit Paul Ricard.",
       "url": "https://www.circuitpaulricard.com/fr/evenements/paragraph-5-test-days-20-21-mars-2027"
+    },
+    {
+      "id": "paul-ricard-curbstone-azur-track-test-day-3-4-avril-2027",
+      "title": "Curbstone Azur Track Test Day",
+      "start": "2027-04-03",
+      "end": "2027-04-04",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/curbstone-azur-track-test-day-3-4-avril-2027"
+    },
+    {
+      "id": "paul-ricard-azur-2h-05-avril-2027",
+      "title": "Azur 2h",
+      "start": "2027-04-05",
+      "end": "2027-04-05",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "autre",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/azur-2h-05-avril-2027"
     },
     {
       "id": "paul-ricard-gt-world-challenge-powered-by-aws-17-18-avril-2027",
@@ -419,6 +507,31 @@
       "url": "https://acm.mc/en/category/headline-news/page/2"
     },
     {
+      "id": "paul-ricard-azur-2h-7-mai-2027",
+      "title": "Azur 2h",
+      "start": "2027-05-07",
+      "end": "2027-05-07",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "autre",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/azur-2h-7-mai-2027"
+    },
+    {
+      "id": "paul-ricard-curbstone-azur-track-test-day-8-9-mai-2027",
+      "title": "Curbstone Azur Track Test Day",
+      "start": "2027-05-08",
+      "end": "2027-05-09",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/curbstone-azur-track-test-day-8-9-mai-2027"
+    },
+    {
       "id": "paul-ricard-grand-prix-des-legendes-15-16-mai-2027",
       "title": "Grand Prix Des Legendes",
       "start": "2027-05-15",
@@ -458,6 +571,31 @@
       "url": "https://acm.mc/en/epreuves"
     },
     {
+      "id": "paul-ricard-curbstone-azur-track-test-day-12-juin-2027",
+      "title": "Curbstone Azur Track Test Day",
+      "start": "2027-06-12",
+      "end": "2027-06-12",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/curbstone-azur-track-test-day-12-juin-2027"
+    },
+    {
+      "id": "paul-ricard-azur-2h-14-juin-2027",
+      "title": "Azur 2h",
+      "start": "2027-06-14",
+      "end": "2027-06-14",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "autre",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/azur-2h-14-juin-2027"
+    },
+    {
       "id": "paul-ricard-journee-circuit-open-pit-lane-28-juin-2027",
       "title": "Journee Circuit Open Pit Lane",
       "start": "2027-06-28",
@@ -471,6 +609,93 @@
       "url": "https://www.circuitpaulricard.com/fr/evenements/journee-circuit-open-pit-lane-28-juin-2027"
     },
     {
+      "id": "paul-ricard-azur-2h-06-juillet-2027",
+      "title": "Azur 2h",
+      "start": "2027-07-06",
+      "end": "2027-07-06",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "autre",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/azur-2h-06-juillet-2027"
+    },
+    {
+      "id": "paul-ricard-azur-2h-24-aout-2027",
+      "title": "Azur 2h",
+      "start": "2027-08-24",
+      "end": "2027-08-24",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "autre",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/azur-2h-24-aout-2027"
+    },
+    {
+      "id": "paul-ricard-curbstone-azur-track-test-day-24-25-aout-2027",
+      "title": "Curbstone Azur Track Test Day",
+      "start": "2027-08-24",
+      "end": "2027-08-25",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/curbstone-azur-track-test-day-24-25-aout-2027"
+    },
+    {
+      "id": "paul-ricard-azur-2h-10-septembre-2027",
+      "title": "Azur 2h",
+      "start": "2027-09-10",
+      "end": "2027-09-10",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "autre",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/azur-2h-10-septembre-2027"
+    },
+    {
+      "id": "paul-ricard-curbstone-azur-track-test-day-11-12-september-2027",
+      "title": "Curbstone Azur Track Test Day 11 12 September 2027",
+      "start": "2027-09-11",
+      "end": "2027-09-12",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "11 SEPTEMBRE 2027 CURBSTONE AZUR TRACK & TEST DAY - 11 & 12 SEPTEMBRE 2027 11 Sep 2027 > 12 Sep 2027 Les journ&eacute;es de roulage sont organis&eacute;es en sessions r&eacute;parties en deux cat&eacute;gories : RACE, d&eacute;di&eacute;e aux",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/curbstone-azur-track-test-day-11-12-september-2027"
+    },
+    {
+      "id": "paul-ricard-curbstone-azur-track-test-day-11-12-octobre-2027",
+      "title": "Curbstone Azur Track Test Day",
+      "start": "2027-10-11",
+      "end": "2027-10-12",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/curbstone-azur-track-test-day-11-12-octobre-2027"
+    },
+    {
+      "id": "paul-ricard-azur-2h-12-octobre-2027",
+      "title": "Azur 2h",
+      "start": "2027-10-12",
+      "end": "2027-10-12",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "autre",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/azur-2h-12-octobre-2027"
+    },
+    {
       "id": "paul-ricard-paragraph-5-test-days-9-10-novembre-2027",
       "title": "Paragraph 5 Test Days",
       "start": "2027-11-09",
@@ -482,6 +707,44 @@
       "autoType": "Auto",
       "desc": "Événement annoncé par le Circuit Paul Ricard.",
       "url": "https://www.circuitpaulricard.com/fr/evenements/paragraph-5-test-days-9-10-novembre-2027"
+    },
+    {
+      "id": "paul-ricard-azur-2h-26-novembre-2027",
+      "title": "Azur 2h",
+      "start": "2027-11-26",
+      "end": "2027-11-26",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "autre",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/azur-2h-26-novembre-2027"
+    },
+    {
+      "id": "paul-ricard-curbstone-azur-track-test-day-26-27-novembre-2027",
+      "title": "Curbstone Azur Track Test Day",
+      "start": "2027-11-26",
+      "end": "2027-11-27",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/curbstone-azur-track-test-day-26-27-novembre-2027"
+    },
+    {
+      "id": "paul-ricard-curbstone-race-testing-09-10-decembre-2027",
+      "title": "Curbstone Race Testing",
+      "start": "2027-12-09",
+      "end": "2027-12-10",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/curbstone-race-testing-09-10-decembre-2027"
     }
   ]
 }
