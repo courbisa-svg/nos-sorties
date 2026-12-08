@@ -441,6 +441,64 @@ body{background:var(--bg)}
 .tab svg.i{width:20px;height:20px}
 .cover .auto-banner{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:370px){.tab{font-size:.58rem}.tab svg.i{width:18px;height:18px}.tabs{left:7px;right:7px;padding:4px}}
+
+/* ---------- ajustements UI demandés : version 1.75 ---------- */
+:root{
+ --bg:#f4f1e9;--surface:#fffdf8;--surface-2:#eee9dd;--ink:#203b36;--muted:#71817a;--line:#e2ddd1;
+ --primary:#28564b;--primary-soft:#e2eee8;--on-primary:#fffdf8;
+ --sun:#d9a64a;--sun-soft:#fbf0d9;--sun-ink:#79551d;
+ --race:#d87570;--race-soft:#f8e8e4;--ok:#367c5d;--ok-soft:#e3f0e7;--on-ok:#fff;
+ --shadow:0 3px 8px rgba(32,59,54,.05),0 14px 32px rgba(32,59,54,.08);
+ --shadow-lg:0 18px 42px rgba(32,59,54,.14);--r:22px;
+}
+[data-theme="dark"]{
+ --bg:#101b18;--surface:#192923;--surface-2:#22362e;--ink:#f0f2e9;--muted:#a9b8ad;--line:#30473d;
+ --primary:#a4c9b5;--primary-soft:#29463a;--on-primary:#10231b;
+ --sun:#e8bd70;--sun-soft:#40351f;--sun-ink:#f4d99e;--race:#ed9189;--race-soft:#452b29;
+ --ok:#83c9a0;--ok-soft:#244333;--on-ok:#10251a;
+}
+body{background:var(--bg)}
+.wrap{max-width:680px;padding-left:16px;padding-right:16px;padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+.appbar{padding:7px 2px 13px}
+.appbar .logo{width:43px;height:43px;border-radius:13px;box-shadow:none}
+.appbar h1{font-size:1.22rem}
+.hero{min-height:132px;height:132px;border-radius:22px;margin-bottom:12px;box-shadow:var(--shadow)}
+.hero .in{min-height:132px;height:132px;padding:14px 17px;gap:3px}
+.hero .big{font-size:clamp(1.65rem,6.5vw,2rem)}
+.hero .k{font-size:.64rem}
+.hero .s{font-size:.78rem}
+.hero .pill{padding:3px 9px}
+.weekends{margin:0;padding:4px 0 9px;justify-content:center;gap:7px;overflow-x:auto}
+.we{min-width:0;flex:1 1 0;max-width:150px;padding:9px 8px;border-radius:15px;text-align:center;align-items:center}
+.we .l1{font-size:.59rem}
+.we .l2{font-size:.91rem}
+.we .l3{font-size:.66rem;justify-content:center}
+.searchbox{margin:8px 0 12px;border-radius:15px;min-height:49px}
+.filter-panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px;margin:0 0 12px;gap:13px;box-shadow:var(--shadow)}
+.filter-group{display:flex;flex-direction:column;gap:8px}
+.filter-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.filter-heading strong{font-size:.86rem;color:var(--ink);font-weight:800}
+.filter-heading span{font-size:.7rem;color:var(--muted)}
+.filter-group .row{gap:7px}
+.filter-group .chip{padding:7px 11px;font-size:.76rem;background:var(--surface-2);border-color:transparent;color:var(--ink)}
+.filter-group .chip[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary);box-shadow:none}
+.section-h{margin:19px 0 9px}
+.list{gap:12px}
+.card{border-radius:21px;box-shadow:var(--shadow);border-color:var(--line)}
+.cover{height:132px}
+.body{padding:14px 15px 15px}
+.btn{border-radius:13px}
+.tabs{left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));max-width:680px;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:6px 7px;border-radius:19px;background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tab{flex:1 1 auto;min-width:0;min-height:42px;display:flex;flex-direction:row;align-items:center;justify-content:center;white-space:nowrap;gap:5px;padding:8px 4px;border-radius:13px;font-size:clamp(.58rem,2.1vw,.72rem);line-height:1}
+.tab svg.i{width:17px;height:17px}
+.tab .n{top:0;left:auto;right:0;min-width:15px;height:15px;font-size:.55rem;border-width:1px}
+@media(max-width:370px){
+ .tab{gap:3px;padding-left:2px;padding-right:2px;font-size:.56rem}
+ .tab svg.i{width:15px;height:15px}
+ .we{padding-left:5px;padding-right:5px}
+ .filter-panel{padding:10px}
+}
+
 </style>
 </head>
 <body>
@@ -826,10 +884,17 @@ body{background:var(--bg)}
     });
     root.appendChild(strip);
     root.appendChild(searchBox());
-    root.appendChild(el("div",{class:"filters"},[
-      chipRow([["all","Tous : 06 + 83 + Monaco"],["06","06 · Alpes-Maritimes"],["83","83 · Var"],["MC","Monaco"]],state.dept,function(v){state.dept=v;render()}),
-      chipRow([["all","Tout"]].concat(Object.keys(CATS).filter(function(k){return state.events.some(function(e){return e.category===k})}).map(function(k){return [k,CATS[k]]})),state.cat,function(v){state.cat=v;render()},true)
-    ]));
+    var filterPanel=el("div",{class:"filters filter-panel"},[
+      el("div",{class:"filter-group"},[
+        el("div",{class:"filter-heading"},[el("strong",{text:"Lieux"}),el("span",{text:"Où sortir ?"})]),
+        chipRow([["all","Tout le territoire"],["06","Alpes-Maritimes"],["83","Var"],["MC","Monaco"]],state.dept,function(v){state.dept=v;render()})
+      ]),
+      el("div",{class:"filter-group"},[
+        el("div",{class:"filter-heading"},[el("strong",{text:"Type d’événement"}),el("span",{text:"Qu’est-ce qui vous tente ?"})]),
+        chipRow([["all","Tous les types"]].concat(Object.keys(CATS).filter(function(k){return state.events.some(function(e){return e.category===k})}).map(function(k){return [k,CATS[k]]})),state.cat,function(v){state.cat=v;render()})
+      ])
+    ]);
+    root.appendChild(filterPanel);
     root.appendChild(sectionH("Du "+fmtDay(w.fri)+" au "+fmtDay(w.sun),evs.length+" idée"+(evs.length>1?"s":"")));
     if(!evs.length){root.appendChild(empty("spark","Rien pour l'instant","Aucune sortie recensée ce week-end avec ces filtres. La mise à jour du mardi en ajoutera peut-être."));return}
     if(short.length){root.appendChild(el("h3",{class:"group",text:"Ce week-end"}));root.appendChild(listOf(short,function(ev){return card(ev,w.sat)}))}
