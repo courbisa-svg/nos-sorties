@@ -851,11 +851,11 @@ body{background:var(--bg)}
     var year=base.getFullYear(),month=base.getMonth();
     var first=new Date(year,month,1),offset=(first.getDay()+6)%7;
     var start=addDays(first,-offset),monthName=MONTHS[month]+" "+year;
-    var monthEvents=state.events.filter(function(e){return upcoming(e)&&matchesSearch(e)&&matchesPreferences(e)&&(state.dept==="all"||e.dept===state.dept)});
+    var monthEvents=state.events.filter(function(e){return matchesSearch(e)&&matchesPreferences(e)&&(state.dept==="all"||e.dept===state.dept)});
     root.appendChild(el("section",{class:"calendar-head"},[
-      el("button",{class:"btn soft",text:"‹","aria-label":"Mois précédent",onclick:function(){var d=new Date(year,month-1,1);state.calMonth=iso(d).slice(0,7);state.calDay=null;render()}}),
+      el("button",{class:"btn soft",text:"‹","aria-label":"Mois précédent",onclick:function(){var d=new Date(year,month-1,1);state.calMonth=iso(d).slice(0,7);state.calDay=iso(d);render()}}),
       el("h2",{text:monthName}),
-      el("button",{class:"btn soft",text:"›","aria-label":"Mois suivant",onclick:function(){var d=new Date(year,month+1,1);state.calMonth=iso(d).slice(0,7);state.calDay=null;render()}})
+      el("button",{class:"btn soft",text:"›","aria-label":"Mois suivant",onclick:function(){var d=new Date(year,month+1,1);state.calMonth=iso(d).slice(0,7);state.calDay=iso(d);render()}})
     ]));
     root.appendChild(chipRow([["all","06 · 83 · Monaco"],["06","06"],["83","83"],["MC","Monaco"]],state.dept,function(v){state.dept=v;render()}));
     var grid=el("div",{class:"calendar-grid",role:"group","aria-label":"Calendrier du mois"});
