@@ -168,7 +168,7 @@ h3.group::after{content:"";flex:1;height:1px;background:var(--line)}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}}
 
 /* ---------- barre d'onglets ---------- */
-.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;max-width:560px;margin:0 auto;background:var(--nav);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:repeat(4,1fr);padding:6px}
+.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;max-width:560px;margin:0 auto;background:var(--nav);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px}
 .tab{position:relative;border:0;background:transparent;border-radius:18px;padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.7rem;font-weight:700;color:var(--muted);transition:background .2s,color .2s}
 .tab svg.i{width:22px;height:22px}
 .tab[aria-selected="true"]{color:var(--primary);background:var(--primary-soft)}
@@ -397,6 +397,35 @@ h3.group:after{content:"";height:1px;flex:1;background:var(--line)}
 .detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 @media(min-width:600px){.detail-overlay{align-items:center}.detail-panel{max-height:82vh}}
 
+
+/* ---------- identité visuelle inspirée de Méli-Mélo ---------- */
+:root{
+  --bg:#f2f0ec;--surface:#fffefa;--surface-2:#e9e7e1;--ink:#20413d;--muted:#697873;--line:#deded5;
+  --primary:#20413d;--primary-soft:#e2eae5;--on-primary:#ffffff;
+  --sun:#efc86e;--sun-soft:#fbf1d8;--sun-ink:#76551a;
+  --race:#e37371;--race-soft:#f8e6e3;
+  --ok:#43856c;--ok-soft:#e2eee6;--on-ok:#ffffff;
+  --shadow:0 3px 12px rgba(32,65,61,.06),0 12px 30px rgba(32,65,61,.07);
+  --shadow-lg:0 16px 42px rgba(32,65,61,.16);--r:26px;
+}
+[data-theme="dark"]{
+  --bg:#111d1a;--surface:#1b2b26;--surface-2:#263a33;--ink:#f0f1e9;--muted:#a8b7ae;--line:#354a41;
+  --primary:#8fc2ad;--primary-soft:#29443a;--on-primary:#10231b;
+  --sun:#efc86e;--sun-soft:#46391e;--sun-ink:#f6d990;
+  --race:#e98a83;--race-soft:#482b2a;--ok:#70bd91;--ok-soft:#203e30;--on-ok:#10231b;
+}
+body{background:var(--bg)}
+.appbar .logo,.login .logo{border-radius:18px}
+.hero,.card,.empty,form.stack{border-radius:26px}
+.card{border-color:var(--line)}
+.chip{border-radius:15px}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary)}
+.btn.primary{background:var(--primary);border-color:var(--primary)}
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr));padding:5px;border-radius:22px}
+.tab{min-width:0;padding:7px 1px 6px;gap:2px;font-size:.64rem;border-radius:16px}
+.tab svg.i{width:20px;height:20px}
+.cover .auto-banner{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:370px){.tab{font-size:.58rem}.tab svg.i{width:18px;height:18px}.tabs{left:7px;right:7px;padding:4px}}
 </style>
 </head>
 <body>
@@ -622,13 +651,25 @@ h3.group:after{content:"";height:1px;flex:1;background:var(--line)}
     if(/moto|motocycl|superbike|enduro|trial|side.?car/.test(t))return "autoMoto";
     if(/quad|sxs|squad/.test(t))return "autoQuad";
     if(/kart/.test(t))return "autoKart";
-    if(/cote|course de cote|montagne|slalom/.test(t))return "autoCote";
+    if(/slalom/.test(t))return "autoSlalom";
+    if(/cote|course de cote|montagne/.test(t))return "autoCote";
     if(/rally|rallye|rallycross|rallye raid/.test(t))return "autoRally";
     if(/rassemblement|expo|exposition|collection|vehicule ancien|voiture ancienne|cars and coffee/.test(t))return "autoRassemblement";
     if(/circuit|track|roulage|gt|prototype|endurance|grand prix|course auto|competition|compétition/.test(t))return "autoCircuit";
     return "auto";
   }
-  function cover(key){return (ART[key]||ART.riviera)()}
+  function cover(key){
+    var banners={
+      autoCote:"www/assets/banners/1796679384320.jpg",
+      autoRally:"www/assets/banners/1796679391629.jpg",
+      autoCircuit:"www/assets/banners/1796679527619.jpg",
+      autoKart:"www/assets/banners/1796679568250.jpg",
+      autoMoto:"www/assets/banners/1796679589037.jpg",
+      autoSlalom:"www/assets/banners/1796679664134.jpg"
+    };
+    if(banners[key])return '<img class="auto-banner" src="'+banners[key]+'" alt="" loading="lazy">';
+    return (ART[key]||ART.riviera)();
+  }
 
   // ---------- data ----------
   function loadEvents(){
@@ -767,7 +808,7 @@ h3.group:after{content:"";height:1px;flex:1;background:var(--line)}
     root.appendChild(strip);
     root.appendChild(searchBox());
     root.appendChild(el("div",{class:"filters"},[
-      chipRow([["all","06 + 83"],["06","06"],["83","83"],["MC","Monaco"]],state.dept,function(v){state.dept=v;render()}),
+      chipRow([["all","Tous : 06 + 83 + Monaco"],["06","06 · Alpes-Maritimes"],["83","83 · Var"],["MC","Monaco"]],state.dept,function(v){state.dept=v;render()}),
       chipRow([["all","Tout"]].concat(Object.keys(CATS).filter(function(k){return state.events.some(function(e){return e.category===k})}).map(function(k){return [k,CATS[k]]})),state.cat,function(v){state.cat=v;render()},true)
     ]));
     root.appendChild(sectionH("Du "+fmtDay(w.fri)+" au "+fmtDay(w.sun),evs.length+" idée"+(evs.length>1?"s":"")));
@@ -977,7 +1018,7 @@ h3.group:after{content:"";height:1px;flex:1;background:var(--line)}
       box.appendChild(el("div",{class:"login-hero",html:cover("riviera")}));
       var lg=el("div",{class:"logo"});lg.appendChild(logoImg());box.appendChild(lg);
       var inner=el("div",{class:"in"});
-      inner.appendChild(el("h1",{},["Nos sorties ",el("span",{class:"dep",text:"06 · 83"})]));
+      inner.appendChild(el("h1",{},["Nos sorties ",el("span",{class:"dep",text:"06 · 83 · Monaco"})]));
       inner.appendChild(el("p",{class:"lead",text:mode.signup?"Première fois : créez le mot de passe du compte commun.":"Les bons plans du week-end, à deux."}));
       var form=el("form",{class:"stack",onsubmit:function(e){
         e.preventDefault();err.textContent="";err.style.color="";
