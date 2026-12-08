@@ -499,7 +499,7 @@ body{background:var(--bg)}
  .filter-panel{padding:10px}
 }
 
-</style>
+\n/* ---------- ajustements de finition : logo fourni et dates centrées ---------- */\n.appbar .logo img,.login .logo img{object-fit:contain;background:#101817;padding:3px}\n.weekends{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-inline:12px}\n.weekends.centered{justify-content:center;flex-wrap:wrap;overflow-x:visible}\n.weekends.centered .we{flex:0 1 150px;min-width:112px;max-width:150px}\n@media(max-width:370px){.weekends.centered{gap:6px}.weekends.centered .we{flex-basis:calc(50% - 6px);min-width:0;padding:9px 5px}}\n</style>
 </head>
 <body>
 <div id="app"></div>
@@ -650,7 +650,7 @@ body{background:var(--bg)}
   };
   function ic(name){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+P[name]+'</svg>'}
   function icEl(name){var s=document.createElement("span");s.style.display="contents";s.innerHTML=ic(name);return s}
-  function logoImg(){var d=document.createElement("div");d.innerHTML=LOGO;var img=d.querySelector("img");return img||d}
+  function logoImg(){var img=document.createElement("img");img.src="www/assets/branding/logo-final.png";img.alt="Logo de l’application";img.loading="eager";return img}
   function toast(msg){state.toast=msg;render();setTimeout(function(){if(state.toast===msg){state.toast=null;render()}},3500)}
 
   // ---------- illustrations ----------
@@ -873,7 +873,7 @@ body{background:var(--bg)}
         el("span",{class:"s"},[el("span",{class:"pill",text:short.length+" sortie"+(short.length>1?"s":"")}),nAuto?el("span",{class:"pill",text:nAuto+" auto"}):null,nGo?el("span",{class:"pill",text:nGo+" prévue"+(nGo>1?"s":"")}):null])])]);
     root.appendChild(hero);
 
-    var strip=el("div",{class:"weekends",role:"group","aria-label":"Choisir un week-end"});
+    var strip=el("div",{class:"weekends"+(wks.length<=4?" centered":""),role:"group","aria-label":"Choisir un week-end"});
     wks.forEach(function(x,i){
       var n=state.events.filter(function(ev){return overlaps(ev,x)&&!isLong(ev)&&passFilters(ev)}).length;
       var hasAuto=state.events.some(function(ev){return ev.category==="auto"&&overlaps(ev,x)});
