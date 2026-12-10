@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T18:53:33.101Z",
+  "updatedAt": "2026-12-10T20:49:03.542Z",
   "events": [
     {
       "id": "2026-11-21-festival-danse-cannes",
@@ -507,6 +507,19 @@
       "url": "https://acm.mc/en/category/headline-news/page/2"
     },
     {
+      "id": "paul-ricard-paragraph-5-test-days-3-4-mai-2027",
+      "title": "Paragraph 5 Test Days",
+      "start": "2027-05-03",
+      "end": "2027-05-04",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Auto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/paragraph-5-test-days-3-4-mai-2027"
+    },
+    {
       "id": "paul-ricard-azur-2h-7-mai-2027",
       "title": "Azur 2h",
       "start": "2027-05-07",
@@ -644,6 +657,18 @@
       "autoType": "Auto",
       "desc": "Événement annoncé par le Circuit Paul Ricard.",
       "url": "https://www.circuitpaulricard.com/fr/evenements/curbstone-azur-track-test-day-24-25-aout-2027"
+    },
+    {
+      "id": "paul-ricard-dix-mille-tours-28-29-aout-2027",
+      "title": "Dix Mille Tours",
+      "start": "2027-08-28",
+      "end": "2027-08-29",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "autre",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/dix-mille-tours-28-29-aout-2027"
     },
     {
       "id": "paul-ricard-azur-2h-10-septembre-2027",
