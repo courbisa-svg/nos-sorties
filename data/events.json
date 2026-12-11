@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T20:49:03.542Z",
+  "updatedAt": "2026-12-11T21:55:27.655Z",
   "events": [
     {
       "id": "2026-11-21-festival-danse-cannes",
@@ -443,6 +443,19 @@
       "url": "https://www.circuitpaulricard.com/fr/evenements/paragraph-5-test-days-20-21-mars-2027"
     },
     {
+      "id": "paul-ricard-trackday-motorsport-club-france-27-mars-2027",
+      "title": "Trackday Motorsport Club France",
+      "start": "2027-03-27",
+      "end": "2027-03-27",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Moto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/trackday-motorsport-club-france-27-mars-2027"
+    },
+    {
       "id": "paul-ricard-curbstone-azur-track-test-day-3-4-avril-2027",
       "title": "Curbstone Azur Track Test Day",
       "start": "2027-04-03",
@@ -719,6 +732,19 @@
       "category": "autre",
       "desc": "Événement annoncé par le Circuit Paul Ricard.",
       "url": "https://www.circuitpaulricard.com/fr/evenements/azur-2h-12-octobre-2027"
+    },
+    {
+      "id": "paul-ricard-trackday-motorsport-club-france-24-octobre-2027",
+      "title": "Trackday Motorsport Club France",
+      "start": "2027-10-24",
+      "end": "2027-10-24",
+      "dept": "83",
+      "city": "Le Castellet",
+      "address": "Circuit Paul Ricard, Le Castellet (83)",
+      "category": "auto",
+      "autoType": "Moto",
+      "desc": "Événement annoncé par le Circuit Paul Ricard.",
+      "url": "https://www.circuitpaulricard.com/fr/evenements/trackday-motorsport-club-france-24-octobre-2027"
     },
     {
       "id": "paul-ricard-paragraph-5-test-days-9-10-novembre-2027",
